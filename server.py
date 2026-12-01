@@ -557,6 +557,12 @@ class Handler(BaseHTTPRequestHandler):
                         stripe_link = m.group(0) if m else ""
                 except OSError:
                     stripe_link = ""
+            if not stripe_link:
+                # Respaldo: payment-link.txt está en .dockerignore y el
+                # Dockerfile no lo copia, así que en producción el archivo
+                # puede no existir; cada paquete ya trae su enlace.
+                stripe_link = next(
+                    (p.get("payment_link") for p in CREDIT_PACKS if p.get("payment_link")), "")
             stripe_on = bool(os.environ.get("STRIPE_SECRET_KEY") or stripe_link)
             return self._send(200, {
                 "service": SERVICE_NAME,
