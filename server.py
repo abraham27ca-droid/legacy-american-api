@@ -20,8 +20,10 @@ Variables de entorno:
     STRIPE_PAYMENT_LINK   TODO: enlace de pago de Stripe (Payment Link)
                           que se mostrará en /v1/buy cuando exista.
 """
+import glob
 import json
 import os
+import re
 import secrets
 import sys
 import threading
@@ -43,9 +45,12 @@ VERSION = "0.1.0-prototype"
 PRICE_PER_CREDIT_USD = 0.05
 COSTS = {"/v1/resources": 1, "/v1/draft-letter": 2, "/v1/balance": 0}
 CREDIT_PACKS = [
-    {"credits": 100, "price_usd": 5.00, "per_call_usd": 0.05, "name": "Arranque"},
-    {"credits": 1000, "price_usd": 40.00, "per_call_usd": 0.04, "name": "Profesional"},
-    {"credits": 10000, "price_usd": 300.00, "per_call_usd": 0.03, "name": "Volumen"},
+    {"credits": 100, "price_usd": 5.00, "per_call_usd": 0.05, "name": "Arranque",
+     "payment_link": "https://buy.stripe.com/00w8wObb5arv5kpccw1B600"},
+    {"credits": 1000, "price_usd": 40.00, "per_call_usd": 0.04, "name": "Profesional",
+     "payment_link": "https://buy.stripe.com/3cIaEW2Ez8jnfZ3ekE1B601"},
+    {"credits": 10000, "price_usd": 300.00, "per_call_usd": 0.03, "name": "Volumen",
+     "payment_link": "https://buy.stripe.com/00w8wOa71arv3ch4K41B602"},
 ]
 
 # ---------------------------------------------------------------- llaves
@@ -122,11 +127,18 @@ def balance_of(key):
 with open(DATA_FILE, "r", encoding="utf-8") as f:
     _DATA = json.load(f)
 RESOURCES = list(_DATA["resources"])
-for _extra in ("resources-2.json", "resources-3.json"):
-    _p = os.path.join(BASE_DIR, "data", _extra)
-    if os.path.exists(_p):
-        with open(_p, "r", encoding="utf-8") as f:
-            RESOURCES.extend(json.load(f)["resources"])
+
+
+def _part_number(path):
+    m = re.search(r"resources-(\d+)\.json$", os.path.basename(path))
+    return int(m.group(1)) if m else 0
+
+
+# Carga TODAS las partes data/resources-*.json que existan, en orden numérico.
+for _p in sorted(glob.glob(os.path.join(BASE_DIR, "data", "resources-*.json")),
+                 key=_part_number):
+    with open(_p, "r", encoding="utf-8") as f:
+        RESOURCES.extend(json.load(f)["resources"])
 
 
 def filter_resources(params):
@@ -538,7 +550,11 @@ class Handler(BaseHTTPRequestHandler):
             if not stripe_link:
                 try:
                     with open(os.path.join(BASE_DIR, "payment-link.txt"), encoding="utf-8") as fh:
-                        stripe_link = fh.read().strip()
+                        # payment-link.txt registra los tres enlaces (uno por
+                        # línea, rotulados); el campo simple usa el primero
+                        # (Arranque). Cada paquete trae el suyo en "packs".
+                        m = re.search(r"https://buy\.stripe\.com/\S+", fh.read())
+                        stripe_link = m.group(0) if m else ""
                 except OSError:
                     stripe_link = ""
             stripe_on = bool(os.environ.get("STRIPE_SECRET_KEY") or stripe_link)
@@ -551,10 +567,12 @@ class Handler(BaseHTTPRequestHandler):
                     "provider": "Stripe",
                     "status": "active" if stripe_on else "pending_owner_activation",
                     "payment_link": stripe_link or None,
-                    # Enlace de pago creado por el propietario en Stripe (modo
-                    # live) el 2026-11-30: paquete Arranque, $5.00 / 100
-                    # créditos. Vive en payment-link.txt (o en la variable de
-                    # entorno STRIPE_PAYMENT_LINK, que tiene prioridad).
+                    # Enlaces de pago creados por el propietario en Stripe
+                    # (modo live) el 2026-11-30 y verificados activos:
+                    # Arranque $5.00 / 100 créditos, Profesional $40.00 /
+                    # 1,000 créditos y Volumen $300.00 / 10,000 créditos.
+                    # Cada paquete trae su enlace en "packs"; el registro
+                    # completo vive en payment-link.txt.
                     "note_es": None if stripe_on else "Los pagos en vivo se activan cuando el propietario conecte su cuenta de Stripe (modo live + cuenta bancaria). Mientras tanto, las llaves se emiten manualmente.",
                 },
                 "manual_keys_es": "Para obtener una llave durante el prototipo, contacta al propietario.",

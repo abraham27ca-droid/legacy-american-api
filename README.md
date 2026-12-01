@@ -95,8 +95,8 @@ By category: health 6,782 · community_center 2,762 · dataset 2,194 · library 
 | Pack | Credits | Price | Effective per search | Buy |
 |---|---:|---:|---:|---|
 | **Starter (Arranque)** | 100 | **$5.00** | $0.05 | **[Buy with Stripe →](https://buy.stripe.com/00w8wObb5arv5kpccw1B600)** |
-| Professional (Profesional) | 1,000 | $40.00 | $0.04 | Checkout opening soon — start with Starter |
-| Volume (Volumen) | 10,000 | $300.00 | $0.03 | Checkout opening soon — start with Starter |
+| Professional (Profesional) | 1,000 | $40.00 | $0.04 | **[Buy with Stripe →](https://buy.stripe.com/3cIaEW2Ez8jnfZ3ekE1B601)** |
+| Volume (Volumen) | 10,000 | $300.00 | $0.03 | **[Buy with Stripe →](https://buy.stripe.com/00w8wOa71arv3ch4K41B602)** |
 
 ### Get an API key
 
