@@ -4,11 +4,11 @@
   "title": "LEGACY AMERICAN API",
   "description": "Verified California community-resources directory and complaint-letter outlines for AI agents.",
   "version": "0.1.0",
-  "websiteUrl": "https://github.com/abraham27ca-droid/legacy-american-api",
+  "websiteUrl": "https://legacy-american-api.onrender.com/landing",
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://REPLACE-WITH-PUBLIC-URL/mcp"
+      "url": "https://legacy-american-api.onrender.com/mcp"
     }
   ]
 }
