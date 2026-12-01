@@ -1,0 +1,43 @@
+{
+  "existing_before_merge": 12281,
+  "curated_first": 44,
+  "federal_fetched": 81232,
+  "federal_kept": 69884,
+  "federal_dups_dropped": 11348,
+  "existing_displaced_by_federal_or_dup": 68,
+  "final_total": 82097,
+  "parts": 23,
+  "by_source": {
+    "recursos-hollister.md": 9,
+    "comida-gratis-nuevo.md": 1,
+    "recursos-oficinas-amplio.md": 26,
+    "recursos-watsonville.md": 3,
+    "Búsqueda local verificada, 2026-11-30": 3,
+    "Verificación del propietario, 2026-11-30": 1,
+    "Respuesta directa del centro al propietario, 2026-11-30": 1,
+    "HRSA — U.S. Health Resources & Services Administration": 17743,
+    "SAMHSA — FindTreatment.gov": 20326,
+    "HUD — U.S. Department of Housing and Urban Development": 13991,
+    "ACF Head Start — U.S. Department of Health and Human Services": 16139,
+    "U.S. Department of Veterans Affairs (VHA)": 1685,
+    "OpenStreetMap": 12169
+  },
+  "by_category": {
+    "food": 184,
+    "legal_aid": 12,
+    "benefits": 7,
+    "housing": 14000,
+    "victim_support": 7,
+    "clothing": 229,
+    "health": 46485,
+    "education": 16139,
+    "pharmacy": 754,
+    "library": 1528,
+    "community_center": 2752
+  },
+  "log": [
+    "Federales (caché): 81232",
+    "Existentes al fusionar: 12281",
+    "Curados 44 + federales 69884 (dup 11348) + resto 12169 (desplazados 68) = 82097"
+  ]
+}

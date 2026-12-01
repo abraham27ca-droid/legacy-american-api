@@ -106,6 +106,7 @@ def county_for(lat, lon, polys):
 OVERPASS_ENDPOINTS = [
     "https://overpass-api.de/api/interpreter",
     "https://overpass.kumi.systems/api/interpreter",
+    "https://overpass.osm.ch/api/interpreter",
 ]
 
 OSM_QUERIES = [
