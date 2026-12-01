@@ -81,6 +81,17 @@ curl -X POST "https://TU-DOMINIO/v1/draft-letter" \
   de las herramientas (<code>search_resources</code> y <code>draft_letter_outline</code>) con sus
   esquemas de entrada en formato JSON Schema, lista para registrar en cualquier orquestador de agentes.</p>
 
+  <h2>Ejemplo real</h2>
+  <p>Una consulta real al servidor en vivo, con la llave gratuita <code>demo</code>
+  (<code>GET /v1/resources?q=food bank</code>), devuelve <strong>36 resultados</strong>.
+  El primero:</p>
+  <pre>Eastmont Community Center - Food Bank
+Categoría: food
+Dirección: 701 Hoefner Avenue, Los Angeles, CA 90022
+Teléfono: +1-323-726-7998
+Horario: Mo-Fr 09:00-11:00
+Fuente: OpenStreetMap</pre>
+
   <h2>Honestidad del directorio</h2>
   <p>Cada recurso del directorio proviene de listas verificadas contra sitios oficiales de las
   propias organizaciones o de los condados. No publicamos teléfonos que no estén verificados.

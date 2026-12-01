@@ -53,6 +53,28 @@ Base URL: `https://legacy-american-api.onrender.com` — send your key as `X-API
 
 No key → HTTP 401 · Out of credits → HTTP 402 · MCP billing errors return JSON-RPC `-32000` with `how_to_buy: /v1/buy`.
 
+## Live example
+
+A real query against the live server — repeat it yourself with the free `demo` key (25 credits):
+
+```http
+GET /v1/resources?q=food bank
+X-API-Key: demo
+```
+
+That call returns **36 results**. The first one:
+
+```text
+Eastmont Community Center - Food Bank
+Category: food
+Address:  701 Hoefner Avenue, Los Angeles, CA 90022
+Phone:    +1-323-726-7998
+Hours:    Mo-Fr 09:00-11:00
+Source:   OpenStreetMap
+```
+
+Real places, real phone numbers, real hours — that is what 1 credit buys.
+
 ## The directory: 14,475 verified resources
 
 Every entry carries its `source`. Nothing is fabricated: phone numbers and addresses appear only when the source provides them.
