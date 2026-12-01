@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: legacy-american-api
+    runtime: python
+    plan: free
+    buildCommand: ""
+    startCommand: "python3 server.py"
+    envVars:
+      - key: STRIPE_PAYMENT_LINK
+        sync: false
