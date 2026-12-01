@@ -121,7 +121,12 @@ def balance_of(key):
 # ---------------------------------------------------------------- datos
 with open(DATA_FILE, "r", encoding="utf-8") as f:
     _DATA = json.load(f)
-RESOURCES = _DATA["resources"]
+RESOURCES = list(_DATA["resources"])
+for _extra in ("resources-2.json", "resources-3.json"):
+    _p = os.path.join(BASE_DIR, "data", _extra)
+    if os.path.exists(_p):
+        with open(_p, "r", encoding="utf-8") as f:
+            RESOURCES.extend(json.load(f)["resources"])
 
 
 def filter_resources(params):
