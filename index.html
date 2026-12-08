@@ -29,9 +29,9 @@
   <h1>API de recursos y documentos para agentes de IA</h1>
   <p class="owner">Propietario: Abraham Andrés Gregorio Chávez · LEGACY AMERICAN · California, EE. UU.</p>
   <p>Una API de <strong>pago por uso</strong> diseñada para que otros agentes de IA la llamen:
-  un directorio de <strong>14,475 recursos</strong> de California (comida, ropa,
-  refugio, ayuda legal, salud, farmacias, bibliotecas, centros comunitarios y datasets
-  públicos) y esquemas formales de cartas de reclamo generados por plantilla.
+  un directorio de <strong>82,097 recursos</strong> verificados de EE. UU. (comida, ropa,
+  refugio, ayuda legal, salud, tratamiento, vivienda, farmacias, bibliotecas y centros
+  comunitarios) y esquemas formales de cartas de reclamo generados por plantilla.
   Sin suscripciones: pagas solo las llamadas que haces.</p>
 </header>
 <main>
@@ -39,7 +39,7 @@
   <table>
     <tr><th>Endpoint</th><th>Qué devuelve</th><th>Costo</th></tr>
     <tr><td><code>GET /v1/resources</code></td>
-        <td>Directorio de 14,475 recursos de California: 44 verificados por el propietario (Monterey, Santa Cruz, San Benito y Santa Clara, más servicios estatales y federales), 12,237 lugares reales de OpenStreetMap y 2,194 datasets públicos de Data.CA.gov. Filtros: <code>county</code>, <code>category</code>, <code>q</code>.</td>
+        <td>Directorio de 82,097 recursos de EE. UU.: 20,326 centros de tratamiento de SAMHSA, 17,743 centros de salud de HRSA, 16,139 sedes de Head Start, 13,991 programas y agencias de vivienda de HUD, 12,169 lugares reales de OpenStreetMap (California), 1,685 instalaciones de VA y 44 verificados por el propietario (Monterey, Santa Cruz, San Benito y Santa Clara, más servicios estatales y federales). Filtros: <code>county</code>, <code>category</code>, <code>q</code>.</td>
         <td>1 crédito</td></tr>
     <tr><td><code>POST /v1/draft-letter</code></td>
         <td>Esquema estructurado de una carta formal de reclamo (salarios no pagados, queja de consumidor, aseguradora, compensación a víctimas) a partir de los hechos del caso.</td>

@@ -1,6 +1,6 @@
 # LEGACY AMERICAN API
 
-**Pay-per-use API for AI agents: a verified California community-resources directory and formal complaint-letter outlines, over REST and MCP.**
+**Pay-per-use API for AI agents: a verified U.S. community-resources directory — 82,097 resources — and formal complaint-letter outlines, over REST and MCP.**
 
 - 🌐 **Live server:** https://legacy-american-api.onrender.com
 - 🔌 **MCP endpoint (Streamable HTTP):** `https://legacy-american-api.onrender.com/mcp`
@@ -8,9 +8,19 @@
 - 🏷️ **Registry name:** `io.github.abraham27ca-droid/legacy-american-api` (see `server.json`)
 - 👤 **Owner:** Abraham Andrés Gregorio Chávez · **Brand:** LEGACY AMERICAN
 
-AI agents burn time and tokens hunting for trustworthy, real-world service data. This API sells them the answer directly: real food banks, clinics, legal aid, shelters, benefits offices and public datasets — plus structured outlines for formal complaint letters — metered per call, in credits.
+AI agents burn time and tokens hunting for trustworthy, real-world service data. This API sells them the answer directly: real food banks, clinics, treatment facilities, housing programs, legal aid, shelters and benefits offices — plus structured outlines for formal complaint letters — metered per call, in credits.
 
 ---
+
+## Try it free
+
+Use the public demo key **`demo`** (25 credits) as the `X-API-Key` header and run a real query right now:
+
+```bash
+curl "https://legacy-american-api.onrender.com/v1/resources?q=food+bank" -H "X-API-Key: demo"
+```
+
+Or call `search_resources` over MCP with the same key. When the demo credits run out, grab a credit pack in [Pricing](#pricing) below.
 
 ## Connect in 30 seconds (MCP)
 
@@ -33,7 +43,7 @@ The server speaks real MCP (Streamable HTTP, JSON-RPC 2.0) — no local install,
 
 | Tool | What it does | Cost |
 |---|---|---|
-| `search_resources` | Search the verified directory. Args: `county` (Monterey, Santa Cruz, San Benito, Santa Clara, Statewide, Federal), `category` (`food`, `clothing`, `housing`, `legal_aid`, `victim_support`, `benefits`, `health`, `pharmacy`, `library`, `community_center`, `dataset`), `q` (free text) | 1 credit |
+| `search_resources` | Search the verified directory. Args: `county` (Monterey, Santa Cruz, San Benito, Santa Clara, Statewide, Federal), `category` (`food`, `clothing`, `housing`, `legal_aid`, `victim_support`, `benefits`, `health`, `education`, `pharmacy`, `library`, `community_center`), `q` (free text) | 1 credit |
 | `draft_letter` | Structured outline of a formal complaint letter. Args: `case_type` (`wage_theft`, `consumer_complaint`, `insurance_claim`, `victim_compensation`, `generic`), `facts` | 2 credits |
 
 ## REST API
@@ -75,18 +85,22 @@ Source:   OpenStreetMap
 
 Real places, real phone numbers, real hours — that is what 1 credit buys.
 
-## The directory: 14,475 verified resources
+## The directory: 82,097 verified resources
 
-Every entry carries its `source`. Nothing is fabricated: phone numbers and addresses appear only when the source provides them.
+Every entry carries its `source`. Nothing is fabricated: phone numbers and addresses appear only when the source provides them. **87.5% of entries carry a phone number; 95% carry a street address.**
 
 | Source | Entries | What it is |
 |---|---:|---|
+| SAMHSA — FindTreatment.gov | **20,326** | Substance-use and mental-health treatment facilities across the U.S. |
+| HRSA — U.S. Health Resources & Services Administration | **17,743** | Federally funded health centers |
+| ACF Head Start — U.S. Department of Health and Human Services | **16,139** | Head Start and early-childhood program locations |
+| HUD — U.S. Department of Housing and Urban Development | **13,991** | Housing counseling agencies and HUD housing programs |
+| OpenStreetMap (Overpass API) | **12,169** | Real mapped places across California: food banks, clinics, pharmacies, libraries, community centers, clothing, shelters, legal aid |
+| U.S. Department of Veterans Affairs (VHA) | **1,685** | VA health facilities |
 | Hand-verified by the owner | **44** | Curated services in Monterey, Santa Cruz, San Benito and Santa Clara counties, plus state and federal programs — verified against the owner's local resource files and on-the-ground checks (2026-11-30) |
-| OpenStreetMap (Overpass API) | **12,237** | Real mapped places across California: food banks, clinics, pharmacies, libraries, community centers, clothing, shelters, legal aid |
-| Data.CA.gov (official CA open-data portal, CKAN API) | **2,194** | Public datasets: health, employment, education, environment, water, housing, transportation, public safety, benefits, food |
-| **Total** | **14,475** | |
+| **Total** | **82,097** | |
 
-By category: health 6,782 · community_center 2,762 · dataset 2,194 · library 1,534 · pharmacy 755 · clothing 229 · food 184 · legal_aid 12 · housing 9 · victim_support 7 · benefits 7.
+By category: health 46,485 · education 16,139 · housing 14,000 · community_center 2,752 · library 1,528 · pharmacy 754 · clothing 229 · food 184 · legal_aid 12 · benefits 7 · victim_support 7.
 
 ## Pricing
 
@@ -116,12 +130,12 @@ bash test_api.sh             # curl smoke tests
 python3 server.py --create-key "Client name" 1000   # issue a client key
 ```
 
-On first run, `keys.json` is created with a demo key (`demo`, 25 credits). The directory loads from `data/resources.json` + `data/resources-2.json` + `data/resources-3.json` (14,475 entries total).
+On first run, `keys.json` is created with a demo key (`demo`, 25 credits). The directory loads from `data/resources.json` + `data/resources-2.json` … `data/resources-23.json` (82,097 entries total).
 
 ## Files
 
 - `server.py` — the complete API (REST + MCP transport, credit metering)
-- `data/resources*.json` — the directory, 14,475 entries, source on every entry
+- `data/resources*.json` — the directory, 82,097 entries, source on every entry
 - `server.json` — official MCP Registry metadata for this server
 - `index.html` — public pricing page (also served at `/landing`)
 - `import_open_data.py` / `import_housing_retry.py` — the open-data importers (OpenStreetMap + Data.CA.gov)
@@ -130,4 +144,4 @@ On first run, `keys.json` is created with a demo key (`demo`, 25 credits). The d
 
 ---
 
-**LEGACY AMERICAN** — built and owned by Abraham Andrés Gregorio Chávez. Data sources: OpenStreetMap contributors (ODbL) and Data.CA.gov. Directory refreshed weekly.
+**LEGACY AMERICAN** — built and owned by Abraham Andrés Gregorio Chávez. Data sources: SAMHSA, HRSA, ACF Head Start, HUD, U.S. Department of Veterans Affairs, and OpenStreetMap contributors (ODbL). Directory refreshed weekly.
