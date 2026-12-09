@@ -132,7 +132,6 @@ The same eye behind this API also shoots the land it serves. **California: Coast
 - **License:** personal use — print for your home or office, and gift prints. Resale and commercial use of the files are not included.
 
 **[Buy the collection with Stripe →](https://buy.stripe.com/5kQ3cu92X8jn6otccw1B603)**
----
 
 ## Run it yourself
 
