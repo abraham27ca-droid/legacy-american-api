@@ -120,6 +120,20 @@ By category: health 46,485 · education 16,139 · housing 14,000 · community_ce
 
 Payments run on the owner's live Stripe account (charges and payouts enabled).
 
+---
+## 📸 Also from LEGACY AMERICAN: California — Coast & Valleys, 2027 Collection
+
+The same eye behind this API also shoots the land it serves. **California: Coast & Valleys — 2027 Collection** is a digital bundle of original photography by Abraham Andrés Gregorio Chávez: an estuary at sunset, golden hills with grazing cattle, a green valley after the rain, a sky on fire — shot on California's Central Coast and in its inland valleys. No stock photos, no AI: real light, real land.
+
+**The bundle (instant download, US$24 launch price):**
+
+- **2027 wall calendar** — print-ready PDF, 14 pages, US Letter landscape (11×8.5 in): cover, all 12 months each with its own photograph and a clean Sunday-first month grid, plus a credits page.
+- **9 printable wall-art files** — high-quality JPGs with a spec sheet, sized for 5×7 in and 8×10 in photo paper, including one panoramic piece.
+- **License:** personal use — print for your home or office, and gift prints. Resale and commercial use of the files are not included.
+
+**[Buy the collection with Stripe →](https://buy.stripe.com/5kQ3cu92X8jn6otccw1B603)**
+---
+
 ## Run it yourself
 
 Zero dependencies — Python 3 standard library only.
