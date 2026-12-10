@@ -175,6 +175,39 @@ def filter_resources(params):
     return out
 
 
+# ------------------------------------------------------------- paginación
+# Respuesta acotada (corrección 2026-12-09): serializar TODAS las
+# coincidencias de una categoría grande (education 116,170; health
+# 46,574) o de una consulta sin filtro (198,933) tumbaba la instancia
+# gratuita de Render (512 MB). Ahora toda respuesta de búsqueda va
+# paginada: «limit» (default 200, máximo 1,000) y «offset» (default 0),
+# con metadatos total/limit/offset/returned para que el cliente pagine.
+DEFAULT_LIMIT = 200
+MAX_LIMIT = 1000
+
+
+def _page_params(params):
+    def _int(name, default):
+        raw = (params.get(name) or [None])[0]
+        try:
+            return int(raw)
+        except (TypeError, ValueError):
+            return default
+    limit = _int("limit", DEFAULT_LIMIT)
+    offset = _int("offset", 0)
+    return max(1, min(limit, MAX_LIMIT)), max(0, offset)
+
+
+def paginate(params, results):
+    """Devuelve (página, metadatos) sin alterar la forma de los registros."""
+    limit, offset = _page_params(params)
+    total = len(results)
+    page = results[offset:offset + limit]
+    meta = {"total": total, "limit": limit, "offset": offset,
+            "returned": len(page)}
+    return page, meta
+
+
 # ------------------------------------------------------- cartas (plantillas)
 LETTER_TEMPLATES = {
     "wage_theft": {
@@ -295,7 +328,9 @@ MCP_TOOLS = [
         "description": (
             "Searches the LEGACY AMERICAN verified directory of California community "
             "resources (food, clothing, housing/shelter, legal aid, victim support, "
-            "benefits, health). Costs 1 credit per call; requires the X-API-Key header."
+            "benefits, health). Results are paginated (limit/offset; default limit "
+            "200, max 1000) and the response reports total/limit/offset/returned. "
+            "Costs 1 credit per call; requires the X-API-Key header."
         ),
         "inputSchema": {
             "type": "object",
@@ -303,6 +338,8 @@ MCP_TOOLS = [
                 "county": {"type": "string", "description": "County filter: Monterey, Santa Cruz, San Benito, Santa Clara, Statewide or Federal"},
                 "category": {"type": "string", "description": "Category filter, e.g. food, clothing, housing, legal_aid, victim_support, benefits, health"},
                 "q": {"type": "string", "description": "Free-text search over name, city, county and services"},
+                "limit": {"type": "integer", "description": "Max records returned per call (default 200, max 1000). Response includes total/limit/offset/returned so you can page."},
+                "offset": {"type": "integer", "description": "Records to skip for pagination (default 0)"},
             },
         },
     },
@@ -443,12 +480,14 @@ class Handler(BaseHTTPRequestHandler):
         if name == "search_resources":
             res_params = {
                 k: [str(v)] for k, v in args.items()
-                if v is not None and k in ("county", "category", "q")
+                if v is not None and k in ("county", "category", "q", "limit", "offset")
             }
             results = filter_resources(res_params)
+            page, meta = paginate(res_params, results)
             payload = {
-                "count": len(results),
-                "results": results,
+                "count": meta["total"],
+                **meta,
+                "results": page,
                 "credits_remaining": saldo,
                 "dataset_note_es": _DATA["note"],
             }
@@ -507,7 +546,7 @@ class Handler(BaseHTTPRequestHandler):
                 },
                 "endpoints": {
                     "GET /": "Información del servicio",
-                    "GET /v1/resources?county=&category=&q=": "Directorio verificado de recursos comunitarios (1 crédito)",
+                    "GET /v1/resources?county=&category=&q=&limit=&offset=": "Directorio verificado de recursos comunitarios (1 crédito). Respuesta paginada: limit por defecto 200 (máx. 1,000); metadatos total/limit/offset/returned.",
                     "POST /v1/draft-letter": "Esquema de carta formal de reclamo por plantilla (2 créditos)",
                     "GET /v1/balance": "Saldo de créditos de tu llave (gratis)",
                     "GET /v1/buy": "Precios y cómo comprar créditos",
@@ -611,9 +650,11 @@ class Handler(BaseHTTPRequestHandler):
                 return
             _, saldo = got
             results = filter_resources(params)
+            page, meta = paginate(params, results)
             return self._send(200, {
-                "count": len(results),
-                "results": results,
+                "count": meta["total"],
+                **meta,
+                "results": page,
                 "credits_remaining": saldo,
                 "dataset_note_es": _DATA["note"],
             })
