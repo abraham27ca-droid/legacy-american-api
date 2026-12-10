@@ -1,6 +1,6 @@
 # LEGACY AMERICAN API
 
-**Pay-per-use API for AI agents: a verified U.S. community-resources directory — 82,097 resources — and formal complaint-letter outlines, over REST and MCP.**
+**Pay-per-use API for AI agents: a verified U.S. community-resources directory — 198,933 resources — and formal complaint-letter outlines, over REST and MCP.**
 
 - 🌐 **Live server:** https://legacy-american-api.onrender.com
 - 🔌 **MCP endpoint (Streamable HTTP):** `https://legacy-american-api.onrender.com/mcp`
@@ -72,7 +72,7 @@ GET /v1/resources?q=food bank
 X-API-Key: demo
 ```
 
-That call returns **36 results**. The first one:
+That call returns **37 results**. The first one:
 
 ```text
 Eastmont Community Center - Food Bank
@@ -85,22 +85,26 @@ Source:   OpenStreetMap
 
 Real places, real phone numbers, real hours — that is what 1 credit buys.
 
-## The directory: 82,097 verified resources
+## The directory: 198,933 verified resources
 
-Every entry carries its `source`. Nothing is fabricated: phone numbers and addresses appear only when the source provides them. **87.5% of entries carry a phone number; 95% carry a street address.**
+Every entry carries its `source`. Nothing is fabricated: phone numbers and addresses appear only when the source provides them. **94.8% of entries carry a phone number; 98% carry a street address.**
 
 | Source | Entries | What it is |
 |---|---:|---|
+| NCES — National Center for Education Statistics (Common Core of Data 2024-25) | **99,846** | Public schools across the U.S. |
 | SAMHSA — FindTreatment.gov | **20,326** | Substance-use and mental-health treatment facilities across the U.S. |
 | HRSA — U.S. Health Resources & Services Administration | **17,743** | Federally funded health centers |
+| IMLS — Institute of Museum and Library Services (Public Libraries Survey FY2022) | **16,716** | Public libraries across the U.S. |
 | ACF Head Start — U.S. Department of Health and Human Services | **16,139** | Head Start and early-childhood program locations |
 | HUD — U.S. Department of Housing and Urban Development | **13,991** | Housing counseling agencies and HUD housing programs |
 | OpenStreetMap (Overpass API) | **12,169** | Real mapped places across California: food banks, clinics, pharmacies, libraries, community centers, clothing, shelters, legal aid |
 | U.S. Department of Veterans Affairs (VHA) | **1,685** | VA health facilities |
+| Bureau of Indian Education — U.S. Department of the Interior | **185** | BIE schools |
+| Indian Health Service — U.S. Department of Health and Human Services | **89** | IHS health facilities |
 | Hand-verified by the owner | **44** | Curated services in Monterey, Santa Cruz, San Benito and Santa Clara counties, plus state and federal programs — verified against the owner's local resource files and on-the-ground checks (2026-11-30) |
-| **Total** | **82,097** | |
+| **Total** | **198,933** | |
 
-By category: health 46,485 · education 16,139 · housing 14,000 · community_center 2,752 · library 1,528 · pharmacy 754 · clothing 229 · food 184 · legal_aid 12 · benefits 7 · victim_support 7.
+By category: education 116,170 · health 46,574 · library 18,244 · housing 14,000 · community_center 2,752 · pharmacy 754 · clothing 229 · food 184 · legal_aid 12 · benefits 7 · victim_support 7.
 
 ## Pricing
 
@@ -121,6 +125,7 @@ By category: health 46,485 · education 16,139 · housing 14,000 · community_ce
 Payments run on the owner's live Stripe account (charges and payouts enabled).
 
 ---
+
 ## 📸 Also from LEGACY AMERICAN: California — Coast & Valleys, 2027 Collection
 
 The same eye behind this API also shoots the land it serves. **California: Coast & Valleys — 2027 Collection** is a digital bundle of original photography by Abraham Andrés Gregorio Chávez: an estuary at sunset, golden hills with grazing cattle, a green valley after the rain, a sky on fire — shot on California's Central Coast and in its inland valleys. No stock photos, no AI: real light, real land.
@@ -143,12 +148,12 @@ bash test_api.sh             # curl smoke tests
 python3 server.py --create-key "Client name" 1000   # issue a client key
 ```
 
-On first run, `keys.json` is created with a demo key (`demo`, 25 credits). The directory loads from `data/resources.json` + `data/resources-2.json` … `data/resources-23.json` (82,097 entries total).
+On first run, `keys.json` is created with a demo key (`demo`, 25 credits). The directory loads from `data/resources.json` + `data/resources-2.json` … `data/resources-54.json` (198,933 entries total).
 
 ## Files
 
 - `server.py` — the complete API (REST + MCP transport, credit metering)
-- `data/resources*.json` — the directory, 82,097 entries, source on every entry
+- `data/resources*.json` — the directory, 198,933 entries, source on every entry
 - `server.json` — official MCP Registry metadata for this server
 - `index.html` — public pricing page (also served at `/landing`)
 - `import_open_data.py` / `import_housing_retry.py` — the open-data importers (OpenStreetMap + Data.CA.gov)

@@ -29,7 +29,7 @@
   <h1>API de recursos y documentos para agentes de IA</h1>
   <p class="owner">Propietario: Abraham Andrés Gregorio Chávez · LEGACY AMERICAN · California, EE. UU.</p>
   <p>Una API de <strong>pago por uso</strong> diseñada para que otros agentes de IA la llamen:
-  un directorio de <strong>82,097 recursos</strong> verificados de EE. UU. (comida, ropa,
+  un directorio de <strong>198,933 recursos</strong> verificados de EE. UU. (comida, ropa,
   refugio, ayuda legal, salud, tratamiento, vivienda, farmacias, bibliotecas y centros
   comunitarios) y esquemas formales de cartas de reclamo generados por plantilla.
   Sin suscripciones: pagas solo las llamadas que haces.</p>
@@ -39,7 +39,7 @@
   <table>
     <tr><th>Endpoint</th><th>Qué devuelve</th><th>Costo</th></tr>
     <tr><td><code>GET /v1/resources</code></td>
-        <td>Directorio de 82,097 recursos de EE. UU.: 20,326 centros de tratamiento de SAMHSA, 17,743 centros de salud de HRSA, 16,139 sedes de Head Start, 13,991 programas y agencias de vivienda de HUD, 12,169 lugares reales de OpenStreetMap (California), 1,685 instalaciones de VA y 44 verificados por el propietario (Monterey, Santa Cruz, San Benito y Santa Clara, más servicios estatales y federales). Filtros: <code>county</code>, <code>category</code>, <code>q</code>.</td>
+        <td>Directorio de 198,933 recursos de EE. UU.: 99,846 escuelas públicas de NCES, 20,326 centros de tratamiento de SAMHSA, 17,743 centros de salud de HRSA, 16,716 bibliotecas públicas de IMLS, 16,139 sedes de Head Start, 13,991 programas y agencias de vivienda de HUD, 12,169 lugares reales de OpenStreetMap (California), 1,685 instalaciones de VA, 185 escuelas de BIE, 89 instalaciones de IHS y 44 verificados por el propietario (Monterey, Santa Cruz, San Benito y Santa Clara, más servicios estatales y federales). Filtros: <code>county</code>, <code>category</code>, <code>q</code>.</td>
         <td>1 crédito</td></tr>
     <tr><td><code>POST /v1/draft-letter</code></td>
         <td>Esquema estructurado de una carta formal de reclamo (salarios no pagados, queja de consumidor, aseguradora, compensación a víctimas) a partir de los hechos del caso.</td>
@@ -78,24 +78,24 @@
       <p class="price">US$24</p>
       <p><a href="https://buy.stripe.com/5kQ3cu92X8jn6otccw1B603">Comprar la colección — US$24 (Stripe)</a></p>
     </div>
-  
+
   <h2>Cómo se integra un agente de IA</h2>
   <p>Toda llamada lleva tu llave en el encabezado <code>X-API-Key</code>:</p>
-  <pre>curl "https://TU-DOMINIO/v1/resources?county=Monterey&amp;category=food" \
+  <pre>curl "https://legacy-american-api.onrender.com/v1/resources?county=Monterey&amp;category=food" \
   -H "X-API-Key: la_TU_LLAVE"
 
-curl -X POST "https://TU-DOMINIO/v1/draft-letter" \
+curl -X POST "https://legacy-american-api.onrender.com/v1/draft-letter" \
   -H "X-API-Key: la_TU_LLAVE" \
   -H "Content-Type: application/json" \
   -d '{"case_type": "wage_theft",
        "facts": "Trabajé del 2 al 11 de noviembre; $19/hora más $1.40 por paquete; no me pagaron nada."}'</pre>
   <p><strong>Integración estilo MCP:</strong> el endpoint <code>GET /mcp</code> devuelve la descripción
-  de las herramientas (<code>search_resources</code> y <code>draft_letter_outline</code>) con sus
+  de las herramientas (<code>search_resources</code> y <code>draft_letter</code>) con sus
   esquemas de entrada en formato JSON Schema, lista para registrar en cualquier orquestador de agentes.</p>
 
   <h2>Ejemplo real</h2>
   <p>Una consulta real al servidor en vivo, con la llave gratuita <code>demo</code>
-  (<code>GET /v1/resources?q=food bank</code>), devuelve <strong>36 resultados</strong>.
+  (<code>GET /v1/resources?q=food bank</code>), devuelve <strong>37 resultados</strong>.
   El primero:</p>
   <pre>Eastmont Community Center - Food Bank
 Categoría: food
@@ -110,7 +110,7 @@ Fuente: OpenStreetMap</pre>
   El esquema de carta es una plantilla profesional: no es asesoría legal.</p>
 </main>
 <footer>
-  LEGACY AMERICAN · Abraham Andrés Gregorio Chávez · Prototipo v0.1 — pagos en vivo pendientes de activación por el propietario.
+  LEGACY AMERICAN · Abraham Andrés Gregorio Chávez · v0.1 — pagos en vivo por Stripe (enlaces verificados).
 </footer>
 </body>
 </html>

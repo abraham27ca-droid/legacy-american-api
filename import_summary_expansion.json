@@ -1,0 +1,185 @@
+{
+  "before": 82097,
+  "added": 116836,
+  "after": 198933,
+  "by_source_import": {
+    "IHS": {
+      "fetched": 96,
+      "kept": 89,
+      "dups_dropped": 4,
+      "admin_offices_dropped": 3
+    },
+    "BIE": {
+      "fetched": 185,
+      "kept": 185,
+      "dups_dropped": 0
+    },
+    "IMLS": {
+      "fetched": 16883,
+      "kept": 16716,
+      "dups_dropped": 167
+    },
+    "NCES": {
+      "fetched": 100189,
+      "kept": 99846,
+      "dups_dropped": 343
+    }
+  },
+  "parts_written": [
+    [
+      "resources-24.json",
+      3646,
+      1951702
+    ],
+    [
+      "resources-25.json",
+      3681,
+      1953296
+    ],
+    [
+      "resources-26.json",
+      3682,
+      1953386
+    ],
+    [
+      "resources-27.json",
+      3675,
+      1953582
+    ],
+    [
+      "resources-28.json",
+      3737,
+      1953687
+    ],
+    [
+      "resources-29.json",
+      3705,
+      1953603
+    ],
+    [
+      "resources-30.json",
+      3813,
+      1953385
+    ],
+    [
+      "resources-31.json",
+      3864,
+      1953425
+    ],
+    [
+      "resources-32.json",
+      3856,
+      1953472
+    ],
+    [
+      "resources-33.json",
+      3792,
+      1953343
+    ],
+    [
+      "resources-34.json",
+      3901,
+      1953597
+    ],
+    [
+      "resources-35.json",
+      3955,
+      1953456
+    ],
+    [
+      "resources-36.json",
+      3900,
+      1953620
+    ],
+    [
+      "resources-37.json",
+      3906,
+      1953573
+    ],
+    [
+      "resources-38.json",
+      3974,
+      1953563
+    ],
+    [
+      "resources-39.json",
+      3799,
+      1953728
+    ],
+    [
+      "resources-40.json",
+      3773,
+      1953776
+    ],
+    [
+      "resources-41.json",
+      3836,
+      1953643
+    ],
+    [
+      "resources-42.json",
+      3948,
+      1953786
+    ],
+    [
+      "resources-43.json",
+      3703,
+      1953335
+    ],
+    [
+      "resources-44.json",
+      3716,
+      1953220
+    ],
+    [
+      "resources-45.json",
+      3720,
+      1953538
+    ],
+    [
+      "resources-46.json",
+      3995,
+      1953656
+    ],
+    [
+      "resources-47.json",
+      3913,
+      1953838
+    ],
+    [
+      "resources-48.json",
+      4025,
+      1953801
+    ],
+    [
+      "resources-49.json",
+      3851,
+      1953506
+    ],
+    [
+      "resources-50.json",
+      4015,
+      1953926
+    ],
+    [
+      "resources-51.json",
+      3977,
+      1953673
+    ],
+    [
+      "resources-52.json",
+      3840,
+      1953562
+    ],
+    [
+      "resources-53.json",
+      3826,
+      1953471
+    ],
+    [
+      "resources-54.json",
+      1812,
+      923968
+    ]
+  ]
+}

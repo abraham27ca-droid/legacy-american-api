@@ -140,23 +140,37 @@ for _p in sorted(glob.glob(os.path.join(BASE_DIR, "data", "resources-*.json")),
     with open(_p, "r", encoding="utf-8") as f:
         RESOURCES.extend(json.load(f)["resources"])
 
+# Índice ligero en memoria (expansión 2026-12-09, 198,933 registros):
+# cubetas por categoría y texto de búsqueda («haystack») precalculado por
+# registro. Antes, cada consulta de texto libre recorría TODOS los
+# registros reconstruyendo su texto de búsqueda en cada llamada
+# (~160-315 ms por consulta con 82 mil registros). El haystack incluye
+# además estado y dirección, para que buscar por ZIP o por estado
+# devuelva coincidencias precisas al instante.
+_BY_CATEGORY = {}
+_HAY = []
+for _i, _r in enumerate(RESOURCES):
+    _BY_CATEGORY.setdefault((_r.get("category") or "").lower(), []).append(_i)
+    _HAY.append(" ".join(
+        str(_r.get(k) or "") for k in
+        ("name", "city", "county", "services", "state", "address")).lower())
+
 
 def filter_resources(params):
     county = (params.get("county") or [""])[0].strip().lower()
     category = (params.get("category") or [""])[0].strip().lower()
     q = (params.get("q") or [""])[0].strip().lower()
+    if category:
+        idxs = _BY_CATEGORY.get(category, [])
+    else:
+        idxs = range(len(RESOURCES))
     out = []
-    for r in RESOURCES:
-        if county and county not in r["county"].lower():
+    for i in idxs:
+        r = RESOURCES[i]
+        if county and county not in (r.get("county") or "").lower():
             continue
-        if category and category != r["category"].lower():
+        if q and q not in _HAY[i]:
             continue
-        if q:
-            hay = " ".join(
-                str(r.get(k) or "") for k in ("name", "city", "county", "services")
-            ).lower()
-            if q not in hay:
-                continue
         out.append(r)
     return out
 
