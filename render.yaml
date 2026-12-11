@@ -8,3 +8,7 @@ services:
     envVars:
       - key: STRIPE_PAYMENT_LINK
         sync: false
+      # Llave de administrador para GET /v1/usage (registro de uso).
+      # El propietario la escribe en el panel de Render; NUNCA va en el repo.
+      - key: ADMIN_KEY
+        sync: false

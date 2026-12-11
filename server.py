@@ -21,6 +21,7 @@ Variables de entorno:
                           que se mostrará en /v1/buy cuando exista.
 """
 import glob
+import hashlib
 import json
 import os
 import re
@@ -34,6 +35,7 @@ from urllib.parse import urlparse, parse_qs
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_FILE = os.path.join(BASE_DIR, "data", "resources.json")
 KEYS_FILE = os.path.join(BASE_DIR, "keys.json")
+USAGE_LOG_FILE = os.path.join(BASE_DIR, "usage-log.jsonl")
 LANDING_FILE = os.path.join(BASE_DIR, "index.html")
 
 OWNER_NAME = "Abraham Andrés Gregorio Chávez"
@@ -123,6 +125,85 @@ def balance_of(key):
         return None if rec is None else rec["credits"]
 
 
+# ------------------------------------------------------- registro de uso
+# Registro por llamada (orden del propietario, 2026-12-10): cada llamada
+# cobrada (y /v1/balance) deja una línea JSON en usage-log.jsonl con hora
+# UTC, llave (identificada por su propietario y un hash corto, NUNCA la
+# llave completa de pago), endpoint, créditos consumidos y los filtros
+# país/categoría/texto consultados. Se consulta con GET /v1/usage,
+# protegido por la variable de entorno ADMIN_KEY (encabezado X-Admin-Key);
+# sin ADMIN_KEY definida en el servidor, el endpoint queda deshabilitado.
+# El registro es de mejor esfuerzo: si el disco falla, la llamada NO se
+# rompe. En Render (disco efímero) el registro se reinicia en cada
+# despliegue, misma limitación conocida de keys.json (ver plan §5.4).
+def _key_label(key):
+    """(etiqueta legible, id corto) sin exponer la llave completa."""
+    if key == "demo":
+        return "demo", "demo"
+    kid = hashlib.sha256(key.encode("utf-8")).hexdigest()[:12]
+    try:
+        rec = load_keys()["keys"].get(key) or {}
+        owner = rec.get("owner") or ""
+    except Exception:
+        owner = ""
+    return (owner or f"key-{kid}"), kid
+
+
+def log_usage(key, path, params=None):
+    try:
+        label, kid = _key_label(key)
+        params = params or {}
+        entry = {
+            "ts": _now(),
+            "key_label": label,
+            "key_id": kid,
+            "endpoint": path,
+            "cost_credits": COSTS.get(path, 0),
+            "country": (params.get("country") or [None])[0],
+            "category": (params.get("category") or [None])[0],
+            "county": (params.get("county") or [None])[0],
+            "q": ((params.get("q") or [None])[0] or "")[:80] or None,
+        }
+        with _lock:
+            with open(USAGE_LOG_FILE, "a", encoding="utf-8") as f:
+                f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+    except Exception:
+        pass  # el registro nunca rompe una llamada
+
+
+def read_usage(limit=100):
+    """Devuelve (entradas recientes, totales) del registro de uso."""
+    entries = []
+    if os.path.exists(USAGE_LOG_FILE):
+        with open(USAGE_LOG_FILE, "r", encoding="utf-8") as f:
+            lines = f.readlines()[-20000:]
+        for ln in lines:
+            try:
+                entries.append(json.loads(ln))
+            except Exception:
+                continue
+    by_key = {}
+    by_country = {}
+    by_endpoint = {}
+    total_credits = 0
+    for e in entries:
+        k = e.get("key_label") or "?"
+        by_key[k] = by_key.get(k, 0) + 1
+        c = e.get("country") or "(sin filtro)"
+        by_country[c] = by_country.get(c, 0) + 1
+        ep = e.get("endpoint") or "?"
+        by_endpoint[ep] = by_endpoint.get(ep, 0) + 1
+        total_credits += e.get("cost_credits") or 0
+    totals = {
+        "total_calls": len(entries),
+        "total_credits_consumed": total_credits,
+        "calls_by_key": by_key,
+        "calls_by_country_filter": by_country,
+        "calls_by_endpoint": by_endpoint,
+    }
+    return entries[-max(1, min(limit, 1000)):], totals
+
+
 # ---------------------------------------------------------------- datos
 with open(DATA_FILE, "r", encoding="utf-8") as f:
     _DATA = json.load(f)
@@ -147,26 +228,38 @@ for _p in sorted(glob.glob(os.path.join(BASE_DIR, "data", "resources-*.json")),
 # (~160-315 ms por consulta con 82 mil registros). El haystack incluye
 # además estado y dirección, para que buscar por ZIP o por estado
 # devuelva coincidencias precisas al instante.
+# Expansión MUNDIAL (2026-12-10): todo registro lleva campo «country»
+# (código ISO 3166-1 alfa-2). Los registros anteriores a la expansión son
+# de EE. UU. y no traían el campo: se normalizan aquí a "US" al cargar,
+# sin reescribir los archivos. Cubeta por país para el filtro ?country=.
 _BY_CATEGORY = {}
+_BY_COUNTRY = {}
 _HAY = []
 for _i, _r in enumerate(RESOURCES):
+    _r.setdefault("country", "US")
     _BY_CATEGORY.setdefault((_r.get("category") or "").lower(), []).append(_i)
+    _BY_COUNTRY.setdefault(str(_r.get("country") or "US").upper(), []).append(_i)
     _HAY.append(" ".join(
         str(_r.get(k) or "") for k in
-        ("name", "city", "county", "services", "state", "address")).lower())
+        ("name", "city", "county", "services", "state", "address", "country")).lower())
 
 
 def filter_resources(params):
     county = (params.get("county") or [""])[0].strip().lower()
     category = (params.get("category") or [""])[0].strip().lower()
+    country = (params.get("country") or [""])[0].strip().upper()
     q = (params.get("q") or [""])[0].strip().lower()
     if category:
         idxs = _BY_CATEGORY.get(category, [])
+    elif country:
+        idxs = _BY_COUNTRY.get(country, [])
     else:
         idxs = range(len(RESOURCES))
     out = []
     for i in idxs:
         r = RESOURCES[i]
+        if country and str(r.get("country") or "US").upper() != country:
+            continue
         if county and county not in (r.get("county") or "").lower():
             continue
         if q and q not in _HAY[i]:
@@ -326,17 +419,20 @@ MCP_TOOLS = [
         "name": "search_resources",
         "title": "Buscar recursos comunitarios verificados",
         "description": (
-            "Searches the LEGACY AMERICAN verified directory of California community "
+            "Searches the LEGACY AMERICAN verified worldwide directory of community "
             "resources (food, clothing, housing/shelter, legal aid, victim support, "
-            "benefits, health). Results are paginated (limit/offset; default limit "
+            "benefits, health, education, library, pharmacy, community centers). "
+            "Filter by country with the ISO 3166-1 alpha-2 code (e.g. US, MX, ES). "
+            "Results are paginated (limit/offset; default limit "
             "200, max 1000) and the response reports total/limit/offset/returned. "
             "Costs 1 credit per call; requires the X-API-Key header."
         ),
         "inputSchema": {
             "type": "object",
             "properties": {
-                "county": {"type": "string", "description": "County filter: Monterey, Santa Cruz, San Benito, Santa Clara, Statewide or Federal"},
-                "category": {"type": "string", "description": "Category filter, e.g. food, clothing, housing, legal_aid, victim_support, benefits, health"},
+                "county": {"type": "string", "description": "County filter (U.S. records): Monterey, Santa Cruz, San Benito, Santa Clara, Statewide or Federal"},
+                "country": {"type": "string", "description": "Country filter: ISO 3166-1 alpha-2 code, e.g. US, MX, CA, ES, BR"},
+                "category": {"type": "string", "description": "Category filter, e.g. food, clothing, housing, legal_aid, victim_support, benefits, health, education, library, pharmacy, community_center"},
                 "q": {"type": "string", "description": "Free-text search over name, city, county and services"},
                 "limit": {"type": "integer", "description": "Max records returned per call (default 200, max 1000). Response includes total/limit/offset/returned so you can page."},
                 "offset": {"type": "integer", "description": "Records to skip for pagination (default 0)"},
@@ -405,6 +501,7 @@ class Handler(BaseHTTPRequestHandler):
         if not ok:
             self._send(402, {"error": "Créditos insuficientes.", "credits_remaining": saldo, "how_to_buy": "/v1/buy"})
             return None
+        log_usage(key, path, params)
         return key, saldo
 
     # ------------------------------------------------------ MCP (JSON-RPC 2.0)
@@ -476,11 +573,15 @@ class Handler(BaseHTTPRequestHandler):
             return self._mcp_error(req_id, -32000, "Llave API no válida.", {"how_to_buy": "/v1/buy"})
         if not ok:
             return self._mcp_error(req_id, -32000, "Créditos insuficientes.", {"credits_remaining": saldo, "how_to_buy": "/v1/buy"})
+        log_usage(key, MCP_TOOL_PATHS[name], {
+            k: [str(v)] for k, v in args.items()
+            if v is not None and k in ("county", "country", "category", "q")
+        })
 
         if name == "search_resources":
             res_params = {
                 k: [str(v)] for k, v in args.items()
-                if v is not None and k in ("county", "category", "q", "limit", "offset")
+                if v is not None and k in ("county", "country", "category", "q", "limit", "offset")
             }
             results = filter_resources(res_params)
             page, meta = paginate(res_params, results)
@@ -546,9 +647,10 @@ class Handler(BaseHTTPRequestHandler):
                 },
                 "endpoints": {
                     "GET /": "Información del servicio",
-                    "GET /v1/resources?county=&category=&q=&limit=&offset=": "Directorio verificado de recursos comunitarios (1 crédito). Respuesta paginada: limit por defecto 200 (máx. 1,000); metadatos total/limit/offset/returned.",
+                    "GET /v1/resources?county=&country=&category=&q=&limit=&offset=": "Directorio verificado MUNDIAL de recursos comunitarios (1 crédito). Filtro por país con «country» (ISO 3166-1 alfa-2: US, MX, ES, ...). Respuesta paginada: limit por defecto 200 (máx. 1,000); metadatos total/limit/offset/returned.",
                     "POST /v1/draft-letter": "Esquema de carta formal de reclamo por plantilla (2 créditos)",
                     "GET /v1/balance": "Saldo de créditos de tu llave (gratis)",
+                    "GET /v1/usage": "Registro de uso por llamada (solo propietario, encabezado X-Admin-Key)",
                     "GET /v1/buy": "Precios y cómo comprar créditos",
                     "GET /mcp": "Descripción estilo MCP para integración de agentes",
                     "GET /landing": "Página pública de precios",
@@ -566,7 +668,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/mcp":
             return self._send(200, {
                 "name": "legacy-american-api",
-                "description_es": "Herramientas de pago por uso para agentes de IA: directorio verificado de recursos comunitarios de California y esquemas de cartas formales de reclamo.",
+                "description_es": "Herramientas de pago por uso para agentes de IA: directorio verificado MUNDIAL de recursos comunitarios y esquemas de cartas formales de reclamo.",
                 "transport": "HTTP JSON; autenticación con encabezado X-API-Key",
                 "tools": [
                     {
@@ -577,7 +679,8 @@ class Handler(BaseHTTPRequestHandler):
                             "type": "object",
                             "properties": {
                                 "county": {"type": "string", "description": "Monterey, Santa Cruz, San Benito, Santa Clara, Statewide o Federal"},
-                                "category": {"type": "string", "enum": ["food", "clothing", "housing", "legal_aid", "victim_support", "benefits", "health"]},
+                                "country": {"type": "string", "description": "Código de país ISO 3166-1 alfa-2, p. ej. US, MX, CA, ES, BR"},
+                                "category": {"type": "string", "enum": ["food", "clothing", "housing", "legal_aid", "victim_support", "benefits", "health", "education", "library", "pharmacy", "community_center"]},
                                 "q": {"type": "string", "description": "Texto libre de búsqueda"},
                             },
                         },
@@ -642,7 +745,24 @@ class Handler(BaseHTTPRequestHandler):
             saldo = balance_of(key) if key else None
             if saldo is None:
                 return self._send(401, {"error": "Llave API no válida o ausente."})
+            log_usage(key, "/v1/balance", params)
             return self._send(200, {"credits_remaining": saldo})
+
+        if path == "/v1/usage":
+            admin = os.environ.get("ADMIN_KEY", "")
+            if not admin:
+                return self._send(503, {"error": "Registro de uso no habilitado: el propietario debe definir ADMIN_KEY en el servidor."})
+            given = self.headers.get("X-Admin-Key") or ""
+            if not secrets.compare_digest(given, admin):
+                return self._send(401, {"error": "Se requiere el encabezado X-Admin-Key válido."})
+            limit, _off = _page_params(params)
+            recent, totals = read_usage(limit)
+            return self._send(200, {
+                "service": SERVICE_NAME,
+                "usage": totals,
+                "recent": recent,
+                "note_es": "Registro por llamada desde el último despliegue (el disco de Render es efímero: el historial se reinicia al redesplegar). Las llaves de pago se identifican por propietario y hash corto, nunca completas.",
+            })
 
         if path == "/v1/resources":
             got = self._require_key(parsed, params, "/v1/resources")
