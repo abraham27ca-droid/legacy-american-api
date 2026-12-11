@@ -49,6 +49,22 @@ LANDING_FILE = os.path.join(BASE_DIR, "index.html")
 OWNER_NAME = "Abraham Andrés Gregorio Chávez"
 BRAND = "LEGACY AMERICAN"
 SERVICE_NAME = "LEGACY AMERICAN API — Recursos y Documentos para Agentes de IA"
+
+# AVISO PERMANENTE (dictado por el propietario, 2026-12-10 23:54 PST;
+# texto oficial en entrega-2026-12-10/06-ley-fundacional.md): va en la
+# documentación de la API (GET /), como nota en TODAS las respuestas de
+# recursos (ayuda/crisis) y en el pie de todas las páginas de la web.
+AVISO_ES = ("La información aquí es solo información general. No "
+            "sustituye a un profesional calificado — no es un doctor, "
+            "no es un abogado, no es ningún profesional con licencia. "
+            "Para tu caso, consulta a un profesional calificado; en una "
+            "emergencia, contacta a los servicios de emergencia de tu "
+            "localidad.")
+AVISO_EN = ("The information provided here is for general information "
+            "only. It is not a substitute for a qualified professional — "
+            "not a doctor, not a lawyer, not any licensed professional. "
+            "For your situation, consult a qualified professional; in "
+            "an emergency, contact your local emergency services.")
 VERSION = "0.1.0-prototype"
 
 # --- Precios de la API (estos son los precios del propio servicio) ---
@@ -67,49 +83,46 @@ CREDIT_PACKS = [
 _lock = threading.Lock()
 
 # ------------------------------------------- llave demo: recarga automática
-# Corrección de diseño (2026-12-10, orden del propietario: CERO FALLAS).
+# Corrección de diseño (2026-12-10, orden del propietario: CERO FALLAS;
+# reforzada 2026-12-10 23:46 PST: «¿Cómo hacemos para que no se acabe
+# nunca?» — el saldo de la llave demo NO debe acabarse nunca).
 # Problema: la llave pública «demo» se quedaba en 0 créditos (HTTP 402)
 # porque las llamadas normales de prueba y de verificación (1 crédito por
 # llamada a /v1/resources) agotaban su saldo fijo de 25, y la llave de
 # evaluación quedaba muerta hasta el siguiente despliegue.
-# Diseño adoptado (solo para la llave «demo»; las llaves pagadas de los
+# REGLA PERMANENTE (solo para la llave «demo»; las llaves PAGADAS de los
 # paquetes Arranque/Profesional/Volumen NO se recargan solas jamás: sus
-# créditos llegan únicamente por compra en Stripe o emisión manual):
+# créditos llegan únicamente por compra en Stripe o emisión manual, se
+# acaban, y el cliente compra otro paquete):
 #   1. ASIGNACIÓN DIARIA: al primer cobro de cada día UTC, el saldo de la
 #      demo se repone hasta DEMO_DAILY_CREDITS si estaba por debajo.
-#   2. RECARGA DE EMERGENCIA: si el saldo no alcanza para una llamada y ya
-#      pasó DEMO_REFILL_MIN_INTERVAL desde la última recarga, se suma una
-#      asignación diaria completa. Así el uso normal de prueba/verificación
-#      nunca deja la llave muerta, sin convertirla en saldo infinito por
-#      segundo (la recarga de emergencia es como máximo una por hora).
+#   2. PISO QUE NUNCA SE ACABA: en cada cobro o consulta de saldo, si el
+#      saldo de la demo bajó de DEMO_MIN_BALANCE, se repone al instante
+#      hasta DEMO_DAILY_CREDITS. Como la llamada más cara cuesta 2
+#      créditos, la demo NUNCA puede devolver 402: su saldo no se acaba
+#      nunca, por diseño del servidor.
+#   El control antiabuso NO es el saldo: es el techo por llave de
+#   RATE_MAX_PER_MIN llamadas por minuto (HTTP 429), que sigue vigente
+#   para todas las llaves, demo incluida.
 DEMO_KEY = "demo"
 DEMO_DAILY_CREDITS = 500
-DEMO_REFILL_MIN_INTERVAL = 3600  # segundos entre recargas de emergencia
+DEMO_MIN_BALANCE = 50  # piso: bajo este saldo, la demo se repone sola
 
 
 def _demo_refill(rec):
-    """Aplica la recarga automática a un registro de la llave demo.
-    Devuelve True si cambió el registro (hay que guardarlo)."""
+    """Aplica la regla permanente de la llave demo (asignación diaria +
+    piso que nunca se acaba). Devuelve True si cambió el registro."""
     now = datetime.now(timezone.utc)
     today = now.date().isoformat()
     changed = False
     if rec.get("refill_day") != today:
-        if rec.get("credits", 0) < DEMO_DAILY_CREDITS:
-            rec["credits"] = DEMO_DAILY_CREDITS
         rec["refill_day"] = today
+        changed = True
+    if rec.get("credits", 0) < DEMO_MIN_BALANCE:
+        rec["credits"] = DEMO_DAILY_CREDITS
         rec["last_refill_ts"] = now.timestamp()
         changed = True
     return changed
-
-
-def _demo_emergency_refill(rec):
-    """Recarga de emergencia (máx. 1/hora) si el saldo no alcanza."""
-    now = datetime.now(timezone.utc).timestamp()
-    if now - float(rec.get("last_refill_ts") or 0) >= DEMO_REFILL_MIN_INTERVAL:
-        rec["credits"] = rec.get("credits", 0) + DEMO_DAILY_CREDITS
-        rec["last_refill_ts"] = now
-        return True
-    return False
 
 
 def _now():
@@ -189,13 +202,10 @@ def charge(key, path):
         if rec is None:
             return False, None
         if key == DEMO_KEY:
-            # Recarga automática de la demo (ver bloque de diseño arriba):
-            # reposición diaria y, si el saldo no alcanza, recarga de
-            # emergencia limitada a una por hora.
-            changed = _demo_refill(rec)
-            if rec["credits"] < cost and _demo_emergency_refill(rec):
-                changed = True
-            if changed:
+            # Regla permanente de la demo (ver bloque de diseño arriba):
+            # asignación diaria + piso que nunca se acaba. La demo no
+            # puede quedarse sin saldo para una llamada.
+            if _demo_refill(rec):
                 save_keys(data)
         if rec["credits"] < cost:
             return False, rec["credits"]
@@ -868,7 +878,7 @@ def _web_page(title, description, body, path, jsonld=None):
 <p>Este directorio también se ofrece como API de pago por uso con la llave de prueba pública «demo». Paquetes:</p>
 {packs}
 <p><a href="/v1/buy">Precios y detalles de la API</a> · <a href="/web">Volver al buscador</a></p>
-<footer>© 2026 LEGACY AMERICAN — Abraham Andrés Gregorio Chávez, Owner. Los datos provienen de fuentes oficiales y abiertas citadas en cada registro (incl. OpenStreetMap, licencia ODbL). Verifica siempre el dato antes de actuar; los horarios y teléfonos pueden cambiar.</footer>
+<footer>© 2026 LEGACY AMERICAN — Abraham Andrés Gregorio Chávez, Owner. Los datos provienen de fuentes oficiales y abiertas citadas en cada registro (incl. OpenStreetMap, licencia ODbL). Verifica siempre el dato antes de actuar; los horarios y teléfonos pueden cambiar.<br><strong>Ley fundacional de LEGACY AMERICAN:</strong> nunca información falsa — cada registro está verificado contra su fuente; lo no verificable no se publica. Prohibido usar estos datos para acosar, intimidar o hacer daño a cualquier persona.<br><strong>Aviso permanente:</strong> La información aquí es solo información general. No sustituye a un profesional calificado — no es un doctor, no es un abogado, no es ningún profesional con licencia. Para tu caso, consulta a un profesional calificado; en una emergencia, contacta a los servicios de emergencia de tu localidad.</footer>
 </body>
 </html>"""
 
@@ -1370,6 +1380,7 @@ class Handler(BaseHTTPRequestHandler):
                 "results": page,
                 "credits_remaining": saldo,
                 "dataset_note_es": _DATA_NOTE,
+                "notice_es": AVISO_ES,
             }
         else:  # draft_letter
             facts = args.get("facts")
@@ -1419,6 +1430,19 @@ class Handler(BaseHTTPRequestHandler):
                 "owner": OWNER_NAME,
                 "version": VERSION,
                 "status": "prototype",
+                "foundational_law_es": (
+                    "LEY FUNDACIONAL DE LEGACY AMERICAN (Cláusula Primera): "
+                    "(1) Nunca información falsa: todo registro está "
+                    "verificado contra su fuente, asentada en el campo "
+                    "«source»; lo no verificable va a cuarentena y no se "
+                    "sirve. (2) Prohibido el bullying, el acoso y cualquier "
+                    "uso para hacer daño; el abuso de una llave se corta "
+                    "sin reembolso. (3) Todo legal: nada de datos "
+                    "inventados, nada chueco, nada corrupto. La "
+                    "re-verificación diaria automática sostiene esta ley."
+                ),
+                "permanent_notice_es": AVISO_ES,
+                "permanent_notice_en": AVISO_EN,
                 "pricing": {
                     "credit_price_usd": PRICE_PER_CREDIT_USD,
                     "costs_in_credits": COSTS,
@@ -1441,11 +1465,13 @@ class Handler(BaseHTTPRequestHandler):
                 },
                 "auth": "Encabezado X-API-Key en cada llamada a /v1/*",
                 "demo_key_policy_es": (
-                    "La llave «demo» es la llave pública de evaluación: su saldo se "
-                    "repone automáticamente cada día UTC hasta 500 créditos y admite "
-                    "una recarga de emergencia por hora si el saldo se agota, para que "
-                    "las pruebas y verificaciones normales nunca la dejen sin servicio. "
-                    "Las llaves pagadas (paquetes de /v1/buy) no se recargan solas."
+                    "La llave «demo» es la llave pública de evaluación y su saldo "
+                    "NO SE ACABA NUNCA: se repone automáticamente cada día UTC "
+                    "hasta 500 créditos y, si en cualquier momento baja de 50, se "
+                    "repone al instante hasta 500. Las llaves pagadas (paquetes "
+                    "de /v1/buy) NO se recargan solas: se acaban y el cliente "
+                    "compra otro paquete. Todas las llaves tienen un techo "
+                    "antiabuso de 300 llamadas por minuto."
                 ),
             })
 
@@ -1580,6 +1606,7 @@ class Handler(BaseHTTPRequestHandler):
                 "results": page,
                 "credits_remaining": saldo,
                 "dataset_note_es": _DATA_NOTE,
+                "notice_es": AVISO_ES,
             })
 
         # ------------------------------------------ web pública (sin llave)
