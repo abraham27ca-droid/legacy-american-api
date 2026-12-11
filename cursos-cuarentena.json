@@ -1,0 +1,240 @@
+[
+ {
+  "nombre": "Capacítate para el Empleo (Fundación Carlos Slim)",
+  "pais": "MX",
+  "campos": {
+   "proveedor": "Fundación Carlos Slim",
+   "costo": "Gratuito",
+   "duracion": null,
+   "modalidad": "En línea",
+   "requisitos": null,
+   "enlace": "https://capacitateparaelempleo.org"
+  },
+  "faltantes": [
+   "duracion",
+   "requisitos"
+  ],
+  "motivo": "Es una plataforma/programa: la duración y los requisitos varían por curso; se sirve cuando cada curso individual se verifique completo contra el proveedor."
+ },
+ {
+  "nombre": "Aprende.org (Fundación Carlos Slim)",
+  "pais": "MX",
+  "campos": {
+   "proveedor": "Fundación Carlos Slim",
+   "costo": "Gratuito",
+   "duracion": null,
+   "modalidad": "En línea",
+   "requisitos": null,
+   "enlace": "https://aprende.org"
+  },
+  "faltantes": [
+   "duracion",
+   "requisitos"
+  ],
+  "motivo": "Es una plataforma/programa: la duración y los requisitos varían por curso; se sirve cuando cada curso individual se verifique completo contra el proveedor."
+ },
+ {
+  "nombre": "SENA — Servicio Nacional de Aprendizaje",
+  "pais": "CO",
+  "campos": {
+   "proveedor": "SENA (Gobierno de Colombia)",
+   "costo": "Gratuito",
+   "duracion": null,
+   "modalidad": "En línea y presencial",
+   "requisitos": null,
+   "enlace": "https://www.sena.edu.co"
+  },
+  "faltantes": [
+   "duracion",
+   "requisitos"
+  ],
+  "motivo": "Es una plataforma/programa: la duración y los requisitos varían por curso; se sirve cuando cada curso individual se verifique completo contra el proveedor."
+ },
+ {
+  "nombre": "SEPE — formación (con FUNDAE)",
+  "pais": "ES",
+  "campos": {
+   "proveedor": "SEPE / FUNDAE (Gobierno de España)",
+   "costo": "Gratuito (formación subvencionada)",
+   "duracion": null,
+   "modalidad": "En línea y presencial",
+   "requisitos": null,
+   "enlace": "https://www.sepe.es"
+  },
+  "faltantes": [
+   "duracion",
+   "requisitos"
+  ],
+  "motivo": "Es una plataforma/programa: la duración y los requisitos varían por curso; se sirve cuando cada curso individual se verifique completo contra el proveedor."
+ },
+ {
+  "nombre": "SENCE — Servicio Nacional de Capacitación y Empleo",
+  "pais": "CL",
+  "campos": {
+   "proveedor": "SENCE (Gobierno de Chile)",
+   "costo": "Gratuito (programas estatales)",
+   "duracion": null,
+   "modalidad": "En línea y presencial",
+   "requisitos": null,
+   "enlace": "https://sence.gob.cl"
+  },
+  "faltantes": [
+   "duracion",
+   "requisitos"
+  ],
+  "motivo": "Es una plataforma/programa: la duración y los requisitos varían por curso; se sirve cuando cada curso individual se verifique completo contra el proveedor."
+ },
+ {
+  "nombre": "SWAYAM (Gobierno de la India)",
+  "pais": "IN",
+  "campos": {
+   "proveedor": "Ministerio de Educación de la India",
+   "costo": "Gratuito",
+   "duracion": null,
+   "modalidad": "En línea",
+   "requisitos": null,
+   "enlace": "https://swayam.gov.in"
+  },
+  "faltantes": [
+   "duracion",
+   "requisitos"
+  ],
+  "motivo": "Es una plataforma/programa: la duración y los requisitos varían por curso; se sirve cuando cada curso individual se verifique completo contra el proveedor."
+ },
+ {
+  "nombre": "FUN-MOOC (France Université Numérique)",
+  "pais": "FR",
+  "campos": {
+   "proveedor": "France Université Numérique",
+   "costo": "Gratuito",
+   "duracion": null,
+   "modalidad": "En línea",
+   "requisitos": null,
+   "enlace": "https://www.fun-mooc.fr"
+  },
+  "faltantes": [
+   "duracion",
+   "requisitos"
+  ],
+  "motivo": "Es una plataforma/programa: la duración y los requisitos varían por curso; se sirve cuando cada curso individual se verifique completo contra el proveedor."
+ },
+ {
+  "nombre": "Khan Academy",
+  "pais": "US",
+  "campos": {
+   "proveedor": "Khan Academy",
+   "costo": "Gratuito",
+   "duracion": null,
+   "modalidad": "En línea",
+   "requisitos": null,
+   "enlace": "https://www.khanacademy.org"
+  },
+  "faltantes": [
+   "duracion",
+   "requisitos"
+  ],
+  "motivo": "Es una plataforma/programa: la duración y los requisitos varían por curso; se sirve cuando cada curso individual se verifique completo contra el proveedor."
+ },
+ {
+  "nombre": "Saylor Academy",
+  "pais": "US",
+  "campos": {
+   "proveedor": "Saylor Academy",
+   "costo": "Gratuito",
+   "duracion": null,
+   "modalidad": "En línea",
+   "requisitos": null,
+   "enlace": "https://www.saylor.org"
+  },
+  "faltantes": [
+   "duracion",
+   "requisitos"
+  ],
+  "motivo": "Es una plataforma/programa: la duración y los requisitos varían por curso; se sirve cuando cada curso individual se verifique completo contra el proveedor."
+ },
+ {
+  "nombre": "GCFGlobal (GCF Learn Free)",
+  "pais": "US",
+  "campos": {
+   "proveedor": "Goodwill Community Foundation Global",
+   "costo": "Gratuito",
+   "duracion": null,
+   "modalidad": "En línea",
+   "requisitos": null,
+   "enlace": "https://edu.gcfglobal.org"
+  },
+  "faltantes": [
+   "duracion",
+   "requisitos"
+  ],
+  "motivo": "Es una plataforma/programa: la duración y los requisitos varían por curso; se sirve cuando cada curso individual se verifique completo contra el proveedor."
+ },
+ {
+  "nombre": "Coursera (cursos en auditoría gratuita)",
+  "pais": "US",
+  "campos": {
+   "proveedor": "Coursera",
+   "costo": "Mixto: auditoría gratuita y cursos pagados",
+   "duracion": null,
+   "modalidad": "En línea",
+   "requisitos": null,
+   "enlace": "https://www.coursera.org"
+  },
+  "faltantes": [
+   "duracion",
+   "requisitos"
+  ],
+  "motivo": "Es una plataforma/programa: la duración y los requisitos varían por curso; se sirve cuando cada curso individual se verifique completo contra el proveedor."
+ },
+ {
+  "nombre": "edX (cursos en auditoría gratuita)",
+  "pais": "US",
+  "campos": {
+   "proveedor": "edX (2U)",
+   "costo": "Mixto: auditoría gratuita y cursos pagados",
+   "duracion": null,
+   "modalidad": "En línea",
+   "requisitos": null,
+   "enlace": "https://www.edx.org"
+  },
+  "faltantes": [
+   "duracion",
+   "requisitos"
+  ],
+  "motivo": "Es una plataforma/programa: la duración y los requisitos varían por curso; se sirve cuando cada curso individual se verifique completo contra el proveedor."
+ },
+ {
+  "nombre": "Alison",
+  "pais": "IE",
+  "campos": {
+   "proveedor": "Alison",
+   "costo": "Gratuito",
+   "duracion": null,
+   "modalidad": "En línea",
+   "requisitos": null,
+   "enlace": "https://alison.com"
+  },
+  "faltantes": [
+   "duracion",
+   "requisitos"
+  ],
+  "motivo": "Es una plataforma/programa: la duración y los requisitos varían por curso; se sirve cuando cada curso individual se verifique completo contra el proveedor."
+ },
+ {
+  "nombre": "National Careers Service — cursos (Reino Unido)",
+  "pais": "GB",
+  "campos": {
+   "proveedor": "Gobierno del Reino Unido",
+   "costo": "Gratuito (programas estatales)",
+   "duracion": null,
+   "modalidad": "En línea y presencial",
+   "requisitos": null,
+   "enlace": "https://nationalcareers.service.gov.uk"
+  },
+  "faltantes": [
+   "duracion",
+   "requisitos"
+  ],
+  "motivo": "Es una plataforma/programa: la duración y los requisitos varían por curso; se sirve cuando cada curso individual se verifique completo contra el proveedor."
+ }
+]

@@ -1,0 +1,1654 @@
+{
+  "PL": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1925,
+    "confirmados": 1925,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "SE": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1909,
+    "confirmados": 1899,
+    "cuarentena": 10,
+    "motivos": {
+      "fuera de todo territorio confirmado": 10
+    }
+  },
+  "NO": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1938,
+    "confirmados": 1886,
+    "cuarentena": 52,
+    "motivos": {
+      "fuera de todo territorio confirmado": 52
+    }
+  },
+  "FI": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1956,
+    "confirmados": 1921,
+    "cuarentena": 35,
+    "motivos": {
+      "las coordenadas caen en AX": 29,
+      "fuera de todo territorio confirmado": 6
+    }
+  },
+  "DK": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 2136,
+    "confirmados": 2125,
+    "cuarentena": 11,
+    "motivos": {
+      "fuera de todo territorio confirmado": 11
+    }
+  },
+  "CZ": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1720,
+    "confirmados": 1720,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "SK": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1478,
+    "confirmados": 1477,
+    "cuarentena": 1,
+    "motivos": {
+      "las coordenadas caen en HU": 1
+    }
+  },
+  "HU": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1698,
+    "confirmados": 1698,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "RO": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1734,
+    "confirmados": 1734,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "GR": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1424,
+    "confirmados": 1424,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "HR": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1632,
+    "confirmados": 1625,
+    "cuarentena": 7,
+    "motivos": {
+      "fuera de todo territorio confirmado": 7
+    }
+  },
+  "RS": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1416,
+    "confirmados": 1416,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "BA": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1320,
+    "confirmados": 1320,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "BG": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1439,
+    "confirmados": 1439,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "LT": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1711,
+    "confirmados": 1711,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "LV": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1567,
+    "confirmados": 1567,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "EE": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1568,
+    "confirmados": 1566,
+    "cuarentena": 2,
+    "motivos": {
+      "fuera de todo territorio confirmado": 2
+    }
+  },
+  "SI": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1445,
+    "confirmados": 1445,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "MK": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 826,
+    "confirmados": 826,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "AL": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1029,
+    "confirmados": 1028,
+    "cuarentena": 1,
+    "motivos": {
+      "fuera de todo territorio confirmado": 1
+    }
+  },
+  "ME": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 353,
+    "confirmados": 353,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "UA": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1464,
+    "confirmados": 1371,
+    "cuarentena": 93,
+    "motivos": {
+      "las coordenadas caen en RU": 93
+    }
+  },
+  "RU": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 919,
+    "confirmados": 919,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "BY": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1723,
+    "confirmados": 1723,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "MD": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1611,
+    "confirmados": 1608,
+    "cuarentena": 3,
+    "motivos": {
+      "las coordenadas caen en UA": 3
+    }
+  },
+  "IS": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 490,
+    "confirmados": 490,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "LU": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 738,
+    "confirmados": 738,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "MT": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 398,
+    "confirmados": 398,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "JP": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1363,
+    "confirmados": 1360,
+    "cuarentena": 3,
+    "motivos": {
+      "fuera de todo territorio confirmado": 3
+    }
+  },
+  "KR": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1865,
+    "confirmados": 1863,
+    "cuarentena": 2,
+    "motivos": {
+      "fuera de todo territorio confirmado": 2
+    }
+  },
+  "CN": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1694,
+    "confirmados": 1560,
+    "cuarentena": 134,
+    "motivos": {
+      "las coordenadas caen en HK": 125,
+      "las coordenadas caen en MO": 9
+    }
+  },
+  "ID": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1920,
+    "confirmados": 1908,
+    "cuarentena": 12,
+    "motivos": {
+      "fuera de todo territorio confirmado": 12
+    }
+  },
+  "TH": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1561,
+    "confirmados": 1548,
+    "cuarentena": 13,
+    "motivos": {
+      "fuera de todo territorio confirmado": 13
+    }
+  },
+  "VN": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1400,
+    "confirmados": 1398,
+    "cuarentena": 2,
+    "motivos": {
+      "fuera de todo territorio confirmado": 2
+    }
+  },
+  "MY": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1811,
+    "confirmados": 1809,
+    "cuarentena": 2,
+    "motivos": {
+      "fuera de todo territorio confirmado": 2
+    }
+  },
+  "SG": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1278,
+    "confirmados": 1277,
+    "cuarentena": 1,
+    "motivos": {
+      "fuera de todo territorio confirmado": 1
+    }
+  },
+  "TW": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1852,
+    "confirmados": 1847,
+    "cuarentena": 5,
+    "motivos": {
+      "fuera de todo territorio confirmado": 5
+    }
+  },
+  "HK": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1505,
+    "confirmados": 1505,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "BD": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1660,
+    "confirmados": 1659,
+    "cuarentena": 1,
+    "motivos": {
+      "fuera de todo territorio confirmado": 1
+    }
+  },
+  "PK": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1691,
+    "confirmados": 1691,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "LK": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1540,
+    "confirmados": 1538,
+    "cuarentena": 2,
+    "motivos": {
+      "fuera de todo territorio confirmado": 2
+    }
+  },
+  "NP": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1332,
+    "confirmados": 1332,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "KH": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 598,
+    "confirmados": 598,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "LA": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 760,
+    "confirmados": 760,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "MM": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1082,
+    "confirmados": 1082,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "BN": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 336,
+    "confirmados": 336,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "TL": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 664,
+    "confirmados": 664,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "TR": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1762,
+    "confirmados": 1758,
+    "cuarentena": 4,
+    "motivos": {
+      "fuera de todo territorio confirmado": 4
+    }
+  },
+  "SA": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1255,
+    "confirmados": 1248,
+    "cuarentena": 7,
+    "motivos": {
+      "fuera de todo territorio confirmado": 7
+    }
+  },
+  "AE": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1141,
+    "confirmados": 1137,
+    "cuarentena": 4,
+    "motivos": {
+      "las coordenadas caen en OM": 4
+    }
+  },
+  "QA": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 409,
+    "confirmados": 405,
+    "cuarentena": 4,
+    "motivos": {
+      "fuera de todo territorio confirmado": 4
+    }
+  },
+  "KW": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 741,
+    "confirmados": 741,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "OM": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 967,
+    "confirmados": 966,
+    "cuarentena": 1,
+    "motivos": {
+      "fuera de todo territorio confirmado": 1
+    }
+  },
+  "BH": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 332,
+    "confirmados": 332,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "IL": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1601,
+    "confirmados": 1601,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "JO": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1005,
+    "confirmados": 1005,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "LB": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1182,
+    "confirmados": 1182,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "GE": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1051,
+    "confirmados": 1051,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "AM": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 929,
+    "confirmados": 929,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "AZ": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1262,
+    "confirmados": 1262,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "KZ": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1416,
+    "confirmados": 1416,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "UZ": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1359,
+    "confirmados": 1357,
+    "cuarentena": 2,
+    "motivos": {
+      "las coordenadas caen en KG": 2
+    }
+  },
+  "KG": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1094,
+    "confirmados": 1093,
+    "cuarentena": 1,
+    "motivos": {
+      "las coordenadas caen en UZ": 1
+    }
+  },
+  "TJ": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 803,
+    "confirmados": 803,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "MN": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1131,
+    "confirmados": 1131,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "GT": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1342,
+    "confirmados": 1342,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "SV": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1397,
+    "confirmados": 1397,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "HN": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1264,
+    "confirmados": 1264,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "NI": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1301,
+    "confirmados": 1299,
+    "cuarentena": 2,
+    "motivos": {
+      "fuera de todo territorio confirmado": 2
+    }
+  },
+  "CR": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1648,
+    "confirmados": 1647,
+    "cuarentena": 1,
+    "motivos": {
+      "fuera de todo territorio confirmado": 1
+    }
+  },
+  "PA": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1301,
+    "confirmados": 1300,
+    "cuarentena": 1,
+    "motivos": {
+      "fuera de todo territorio confirmado": 1
+    }
+  },
+  "DO": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1339,
+    "confirmados": 1339,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "CU": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1340,
+    "confirmados": 1340,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "HT": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1372,
+    "confirmados": 1372,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "JM": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 776,
+    "confirmados": 776,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "TT": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1098,
+    "confirmados": 1098,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "BZ": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 562,
+    "confirmados": 555,
+    "cuarentena": 7,
+    "motivos": {
+      "fuera de todo territorio confirmado": 7
+    }
+  },
+  "GY": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 525,
+    "confirmados": 525,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "SR": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 279,
+    "confirmados": 279,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "PY": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1346,
+    "confirmados": 1346,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "UY": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1433,
+    "confirmados": 1433,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "BO": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1581,
+    "confirmados": 1580,
+    "cuarentena": 1,
+    "motivos": {
+      "las coordenadas caen en AR": 1
+    }
+  },
+  "EC": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1659,
+    "confirmados": 1658,
+    "cuarentena": 1,
+    "motivos": {
+      "las coordenadas caen en PE": 1
+    }
+  },
+  "VE": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1622,
+    "confirmados": 1622,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "BS": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 257,
+    "confirmados": 254,
+    "cuarentena": 3,
+    "motivos": {
+      "fuera de todo territorio confirmado": 3
+    }
+  },
+  "BB": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 236,
+    "confirmados": 236,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "BM": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 69,
+    "confirmados": 68,
+    "cuarentena": 1,
+    "motivos": {
+      "fuera de todo territorio confirmado": 1
+    }
+  },
+  "KY": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 51,
+    "confirmados": 51,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "AG": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 87,
+    "confirmados": 87,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "AI": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 12,
+    "confirmados": 12,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "AO": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1112,
+    "confirmados": 1112,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "AQ": {
+    "fuente_poligono": null,
+    "total": 0,
+    "confirmados": 0,
+    "cuarentena": 0,
+    "motivos": {},
+    "nota": "sin elementos en la fuente abierta"
+  },
+  "AW": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 84,
+    "confirmados": 84,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "AX": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 72,
+    "confirmados": 68,
+    "cuarentena": 4,
+    "motivos": {
+      "fuera de todo territorio confirmado": 4
+    }
+  },
+  "BL": {
+    "fuente_poligono": null,
+    "total": 0,
+    "confirmados": 0,
+    "cuarentena": 0,
+    "motivos": {},
+    "nota": "sin elementos en la fuente abierta"
+  },
+  "BQ": {
+    "fuente_poligono": null,
+    "total": 47,
+    "confirmados": 0,
+    "cuarentena": 47,
+    "motivos": {
+      "sin polígono de referencia para confirmar": 47
+    }
+  },
+  "BV": {
+    "fuente_poligono": null,
+    "total": 0,
+    "confirmados": 0,
+    "cuarentena": 0,
+    "motivos": {},
+    "nota": "sin elementos en la fuente abierta"
+  },
+  "CC": {
+    "fuente_poligono": "relación fronteriza OSM",
+    "total": 5,
+    "confirmados": 5,
+    "cuarentena": 0,
+    "motivos": {
+      "sin polígono de referencia para confirmar": 5
+    }
+  },
+  "CD": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1517,
+    "confirmados": 1516,
+    "cuarentena": 1,
+    "motivos": {
+      "las coordenadas caen en UG": 1
+    }
+  },
+  "CF": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 907,
+    "confirmados": 907,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "CG": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 770,
+    "confirmados": 770,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "CI": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1341,
+    "confirmados": 1341,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "CK": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 33,
+    "confirmados": 33,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "CM": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1374,
+    "confirmados": 1374,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "CV": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 277,
+    "confirmados": 277,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "CX": {
+    "fuente_poligono": "relación fronteriza OSM",
+    "total": 3,
+    "confirmados": 3,
+    "cuarentena": 0,
+    "motivos": {
+      "sin polígono de referencia para confirmar": 3
+    }
+  },
+  "DJ": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 126,
+    "confirmados": 126,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "DM": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 57,
+    "confirmados": 57,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "DZ": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1296,
+    "confirmados": 1296,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "ZA": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1912,
+    "confirmados": 1912,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "EG": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1243,
+    "confirmados": 1243,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "MA": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1458,
+    "confirmados": 1458,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "TN": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1301,
+    "confirmados": 1301,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "NG": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1315,
+    "confirmados": 1315,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "KE": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1669,
+    "confirmados": 1669,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "GH": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1362,
+    "confirmados": 1362,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "SN": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1364,
+    "confirmados": 1362,
+    "cuarentena": 2,
+    "motivos": {
+      "fuera de todo territorio confirmado": 2
+    }
+  },
+  "ET": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 929,
+    "confirmados": 928,
+    "cuarentena": 1,
+    "motivos": {
+      "las coordenadas caen en ER": 1
+    }
+  },
+  "TZ": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1459,
+    "confirmados": 1459,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "UG": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1563,
+    "confirmados": 1563,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "MZ": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 990,
+    "confirmados": 985,
+    "cuarentena": 5,
+    "motivos": {
+      "fuera de todo territorio confirmado": 5
+    }
+  },
+  "MG": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1353,
+    "confirmados": 1353,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "ZM": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1056,
+    "confirmados": 1056,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "ZW": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1118,
+    "confirmados": 1118,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "BW": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 711,
+    "confirmados": 711,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "NA": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1012,
+    "confirmados": 1012,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "ML": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1390,
+    "confirmados": 1390,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "BF": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1155,
+    "confirmados": 1155,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "NE": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 998,
+    "confirmados": 998,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "TD": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 770,
+    "confirmados": 770,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "SD": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1323,
+    "confirmados": 1323,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "SS": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 841,
+    "confirmados": 837,
+    "cuarentena": 4,
+    "motivos": {
+      "las coordenadas caen en SD": 4
+    }
+  },
+  "SO": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 404,
+    "confirmados": 294,
+    "cuarentena": 110,
+    "motivos": {
+      "fuera de todo territorio confirmado": 109,
+      "las coordenadas caen en ET": 1
+    }
+  },
+  "ER": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 108,
+    "confirmados": 107,
+    "cuarentena": 1,
+    "motivos": {
+      "las coordenadas caen en ET": 1
+    }
+  },
+  "MR": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 443,
+    "confirmados": 443,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "LY": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1572,
+    "confirmados": 1572,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "RW": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1150,
+    "confirmados": 1150,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "BI": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 817,
+    "confirmados": 817,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "BJ": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1071,
+    "confirmados": 1071,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "TG": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1325,
+    "confirmados": 1325,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "SL": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 928,
+    "confirmados": 928,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "LR": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 778,
+    "confirmados": 777,
+    "cuarentena": 1,
+    "motivos": {
+      "fuera de todo territorio confirmado": 1
+    }
+  },
+  "GN": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1307,
+    "confirmados": 1303,
+    "cuarentena": 4,
+    "motivos": {
+      "fuera de todo territorio confirmado": 4
+    }
+  },
+  "GM": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 381,
+    "confirmados": 381,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "GW": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 72,
+    "confirmados": 66,
+    "cuarentena": 6,
+    "motivos": {
+      "fuera de todo territorio confirmado": 6
+    }
+  },
+  "ST": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 64,
+    "confirmados": 64,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "GQ": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 53,
+    "confirmados": 53,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "GA": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 655,
+    "confirmados": 655,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "MW": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 781,
+    "confirmados": 781,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "LS": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 689,
+    "confirmados": 689,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "SZ": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 261,
+    "confirmados": 261,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "MU": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 561,
+    "confirmados": 561,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "SC": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 77,
+    "confirmados": 77,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "KM": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 130,
+    "confirmados": 130,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "PG": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 920,
+    "confirmados": 905,
+    "cuarentena": 15,
+    "motivos": {
+      "fuera de todo territorio confirmado": 15
+    }
+  },
+  "FJ": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 375,
+    "confirmados": 373,
+    "cuarentena": 2,
+    "motivos": {
+      "fuera de todo territorio confirmado": 2
+    }
+  },
+  "SB": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 66,
+    "confirmados": 64,
+    "cuarentena": 2,
+    "motivos": {
+      "fuera de todo territorio confirmado": 2
+    }
+  },
+  "VU": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 294,
+    "confirmados": 274,
+    "cuarentena": 20,
+    "motivos": {
+      "fuera de todo territorio confirmado": 20
+    }
+  },
+  "NC": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 508,
+    "confirmados": 508,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "PF": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 546,
+    "confirmados": 524,
+    "cuarentena": 22,
+    "motivos": {
+      "fuera de todo territorio confirmado": 22
+    }
+  },
+  "WS": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 224,
+    "confirmados": 221,
+    "cuarentena": 3,
+    "motivos": {
+      "fuera de todo territorio confirmado": 3
+    }
+  },
+  "TO": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 121,
+    "confirmados": 112,
+    "cuarentena": 9,
+    "motivos": {
+      "fuera de todo territorio confirmado": 9
+    }
+  },
+  "KI": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 102,
+    "confirmados": 75,
+    "cuarentena": 27,
+    "motivos": {
+      "fuera de todo territorio confirmado": 27
+    }
+  },
+  "FM": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 116,
+    "confirmados": 99,
+    "cuarentena": 17,
+    "motivos": {
+      "fuera de todo territorio confirmado": 17
+    }
+  },
+  "MH": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 25,
+    "confirmados": 19,
+    "cuarentena": 6,
+    "motivos": {
+      "fuera de todo territorio confirmado": 6
+    }
+  },
+  "PW": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 23,
+    "confirmados": 23,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "NR": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 6,
+    "confirmados": 6,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "TV": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 18,
+    "confirmados": 15,
+    "cuarentena": 3,
+    "motivos": {
+      "fuera de todo territorio confirmado": 3
+    }
+  },
+  "NU": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 3,
+    "confirmados": 3,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "AD": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 68,
+    "confirmados": 68,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "MC": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 33,
+    "confirmados": 33,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "LI": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 46,
+    "confirmados": 46,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "SM": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 18,
+    "confirmados": 18,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "VA": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 6,
+    "confirmados": 6,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "GI": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 31,
+    "confirmados": 31,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "FO": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 92,
+    "confirmados": 91,
+    "cuarentena": 1,
+    "motivos": {
+      "fuera de todo territorio confirmado": 1
+    }
+  },
+  "GG": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 95,
+    "confirmados": 95,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "JE": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 108,
+    "confirmados": 108,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "IM": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 142,
+    "confirmados": 142,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "XK": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1158,
+    "confirmados": 1158,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "AF": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 734,
+    "confirmados": 734,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "IR": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1751,
+    "confirmados": 1751,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "IQ": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1809,
+    "confirmados": 1809,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "SY": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1377,
+    "confirmados": 1377,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "YE": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1308,
+    "confirmados": 1307,
+    "cuarentena": 1,
+    "motivos": {
+      "las coordenadas caen en SA": 1
+    }
+  },
+  "PS": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 1668,
+    "confirmados": 1668,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "TM": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 712,
+    "confirmados": 712,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "BT": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 715,
+    "confirmados": 713,
+    "cuarentena": 2,
+    "motivos": {
+      "las coordenadas caen en IN": 2
+    }
+  },
+  "MV": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 269,
+    "confirmados": 203,
+    "cuarentena": 66,
+    "motivos": {
+      "fuera de todo territorio confirmado": 66
+    }
+  },
+  "LC": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 256,
+    "confirmados": 256,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "VC": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 165,
+    "confirmados": 162,
+    "cuarentena": 3,
+    "motivos": {
+      "fuera de todo territorio confirmado": 3
+    }
+  },
+  "GD": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 83,
+    "confirmados": 82,
+    "cuarentena": 1,
+    "motivos": {
+      "fuera de todo territorio confirmado": 1
+    }
+  },
+  "MS": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 16,
+    "confirmados": 16,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "TC": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 25,
+    "confirmados": 25,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "VG": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 13,
+    "confirmados": 13,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "FK": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 5,
+    "confirmados": 5,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "GS": {
+    "fuente_poligono": null,
+    "total": 0,
+    "confirmados": 0,
+    "cuarentena": 0,
+    "motivos": {},
+    "nota": "sin elementos en la fuente abierta"
+  },
+  "IO": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 2,
+    "confirmados": 2,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "PN": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 4,
+    "confirmados": 4,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "SH": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 10,
+    "confirmados": 10,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "SJ": {
+    "fuente_poligono": "relación fronteriza OSM",
+    "total": 8,
+    "confirmados": 8,
+    "cuarentena": 0,
+    "motivos": {
+      "sin polígono de referencia para confirmar": 8
+    }
+  },
+  "TA": {
+    "fuente_poligono": null,
+    "total": 0,
+    "confirmados": 0,
+    "cuarentena": 0,
+    "motivos": {},
+    "nota": "sin elementos en la fuente abierta"
+  },
+  "WF": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 14,
+    "confirmados": 14,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "YT": {
+    "fuente_poligono": null,
+    "total": 396,
+    "confirmados": 0,
+    "cuarentena": 396,
+    "motivos": {
+      "sin polígono de referencia para confirmar": 396
+    }
+  },
+  "RE": {
+    "fuente_poligono": "relación fronteriza OSM",
+    "total": 1006,
+    "confirmados": 1006,
+    "cuarentena": 0,
+    "motivos": {
+      "sin polígono de referencia para confirmar": 1006
+    }
+  },
+  "MQ": {
+    "fuente_poligono": "relación fronteriza OSM",
+    "total": 566,
+    "confirmados": 566,
+    "cuarentena": 0,
+    "motivos": {
+      "sin polígono de referencia para confirmar": 566
+    }
+  },
+  "GP": {
+    "fuente_poligono": "relación fronteriza OSM",
+    "total": 703,
+    "confirmados": 703,
+    "cuarentena": 0,
+    "motivos": {
+      "sin polígono de referencia para confirmar": 703
+    }
+  },
+  "PM": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 15,
+    "confirmados": 15,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "CW": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 186,
+    "confirmados": 186,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "SX": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 47,
+    "confirmados": 47,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "MF": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 39,
+    "confirmados": 39,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "AT": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 2345,
+    "confirmados": 2345,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "IN": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 2285,
+    "confirmados": 2285,
+    "cuarentena": 0,
+    "motivos": {}
+  },
+  "PH": {
+    "fuente_poligono": "Natural Earth 10m",
+    "total": 2287,
+    "confirmados": 2276,
+    "cuarentena": 11,
+    "motivos": {
+      "fuera de todo territorio confirmado": 11
+    }
+  }
+}

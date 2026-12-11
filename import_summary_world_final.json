@@ -1,0 +1,980 @@
+{
+  "source": "OpenStreetMap (Overpass API)",
+  "validacion_pais": "Coordenadas dentro del territorio real del país declarado (Natural Earth 10m / relación fronteriza OSM, tolerancia ~3 km).",
+  "total_records": 184494,
+  "total_cuarentena": 1225,
+  "per_country": {
+    "PL": {
+      "records": 1925,
+      "cuarentena": 0
+    },
+    "SE": {
+      "records": 1899,
+      "cuarentena": 10
+    },
+    "NO": {
+      "records": 1886,
+      "cuarentena": 52
+    },
+    "FI": {
+      "records": 1921,
+      "cuarentena": 35
+    },
+    "DK": {
+      "records": 2125,
+      "cuarentena": 11
+    },
+    "CZ": {
+      "records": 1720,
+      "cuarentena": 0
+    },
+    "SK": {
+      "records": 1477,
+      "cuarentena": 1
+    },
+    "HU": {
+      "records": 1698,
+      "cuarentena": 0
+    },
+    "RO": {
+      "records": 1734,
+      "cuarentena": 0
+    },
+    "GR": {
+      "records": 1424,
+      "cuarentena": 0
+    },
+    "HR": {
+      "records": 1625,
+      "cuarentena": 7
+    },
+    "RS": {
+      "records": 1416,
+      "cuarentena": 0
+    },
+    "BA": {
+      "records": 1320,
+      "cuarentena": 0
+    },
+    "BG": {
+      "records": 1439,
+      "cuarentena": 0
+    },
+    "LT": {
+      "records": 1711,
+      "cuarentena": 0
+    },
+    "LV": {
+      "records": 1567,
+      "cuarentena": 0
+    },
+    "EE": {
+      "records": 1566,
+      "cuarentena": 2
+    },
+    "SI": {
+      "records": 1445,
+      "cuarentena": 0
+    },
+    "MK": {
+      "records": 826,
+      "cuarentena": 0
+    },
+    "AL": {
+      "records": 1028,
+      "cuarentena": 1
+    },
+    "ME": {
+      "records": 353,
+      "cuarentena": 0
+    },
+    "UA": {
+      "records": 1371,
+      "cuarentena": 93
+    },
+    "RU": {
+      "records": 919,
+      "cuarentena": 0
+    },
+    "BY": {
+      "records": 1723,
+      "cuarentena": 0
+    },
+    "MD": {
+      "records": 1608,
+      "cuarentena": 3
+    },
+    "IS": {
+      "records": 490,
+      "cuarentena": 0
+    },
+    "LU": {
+      "records": 738,
+      "cuarentena": 0
+    },
+    "MT": {
+      "records": 398,
+      "cuarentena": 0
+    },
+    "JP": {
+      "records": 1360,
+      "cuarentena": 3
+    },
+    "KR": {
+      "records": 1863,
+      "cuarentena": 2
+    },
+    "CN": {
+      "records": 1560,
+      "cuarentena": 134
+    },
+    "ID": {
+      "records": 1908,
+      "cuarentena": 12
+    },
+    "TH": {
+      "records": 1548,
+      "cuarentena": 13
+    },
+    "VN": {
+      "records": 1398,
+      "cuarentena": 2
+    },
+    "MY": {
+      "records": 1809,
+      "cuarentena": 2
+    },
+    "SG": {
+      "records": 1277,
+      "cuarentena": 1
+    },
+    "TW": {
+      "records": 1847,
+      "cuarentena": 5
+    },
+    "HK": {
+      "records": 1505,
+      "cuarentena": 0
+    },
+    "BD": {
+      "records": 1659,
+      "cuarentena": 1
+    },
+    "PK": {
+      "records": 1691,
+      "cuarentena": 0
+    },
+    "LK": {
+      "records": 1538,
+      "cuarentena": 2
+    },
+    "NP": {
+      "records": 1332,
+      "cuarentena": 0
+    },
+    "KH": {
+      "records": 598,
+      "cuarentena": 0
+    },
+    "LA": {
+      "records": 760,
+      "cuarentena": 0
+    },
+    "MM": {
+      "records": 1082,
+      "cuarentena": 0
+    },
+    "BN": {
+      "records": 336,
+      "cuarentena": 0
+    },
+    "TL": {
+      "records": 664,
+      "cuarentena": 0
+    },
+    "TR": {
+      "records": 1758,
+      "cuarentena": 4
+    },
+    "SA": {
+      "records": 1248,
+      "cuarentena": 7
+    },
+    "AE": {
+      "records": 1137,
+      "cuarentena": 4
+    },
+    "QA": {
+      "records": 405,
+      "cuarentena": 4
+    },
+    "KW": {
+      "records": 741,
+      "cuarentena": 0
+    },
+    "OM": {
+      "records": 966,
+      "cuarentena": 1
+    },
+    "BH": {
+      "records": 332,
+      "cuarentena": 0
+    },
+    "IL": {
+      "records": 1601,
+      "cuarentena": 0
+    },
+    "JO": {
+      "records": 1005,
+      "cuarentena": 0
+    },
+    "LB": {
+      "records": 1182,
+      "cuarentena": 0
+    },
+    "GE": {
+      "records": 1051,
+      "cuarentena": 0
+    },
+    "AM": {
+      "records": 929,
+      "cuarentena": 0
+    },
+    "AZ": {
+      "records": 1262,
+      "cuarentena": 0
+    },
+    "KZ": {
+      "records": 1416,
+      "cuarentena": 0
+    },
+    "UZ": {
+      "records": 1357,
+      "cuarentena": 2
+    },
+    "KG": {
+      "records": 1093,
+      "cuarentena": 1
+    },
+    "TJ": {
+      "records": 803,
+      "cuarentena": 0
+    },
+    "MN": {
+      "records": 1131,
+      "cuarentena": 0
+    },
+    "GT": {
+      "records": 1342,
+      "cuarentena": 0
+    },
+    "SV": {
+      "records": 1397,
+      "cuarentena": 0
+    },
+    "HN": {
+      "records": 1264,
+      "cuarentena": 0
+    },
+    "NI": {
+      "records": 1299,
+      "cuarentena": 2
+    },
+    "CR": {
+      "records": 1647,
+      "cuarentena": 1
+    },
+    "PA": {
+      "records": 1300,
+      "cuarentena": 1
+    },
+    "DO": {
+      "records": 1339,
+      "cuarentena": 0
+    },
+    "CU": {
+      "records": 1340,
+      "cuarentena": 0
+    },
+    "HT": {
+      "records": 1372,
+      "cuarentena": 0
+    },
+    "JM": {
+      "records": 776,
+      "cuarentena": 0
+    },
+    "TT": {
+      "records": 1098,
+      "cuarentena": 0
+    },
+    "BZ": {
+      "records": 555,
+      "cuarentena": 7
+    },
+    "GY": {
+      "records": 525,
+      "cuarentena": 0
+    },
+    "SR": {
+      "records": 279,
+      "cuarentena": 0
+    },
+    "PY": {
+      "records": 1346,
+      "cuarentena": 0
+    },
+    "UY": {
+      "records": 1433,
+      "cuarentena": 0
+    },
+    "BO": {
+      "records": 1580,
+      "cuarentena": 1
+    },
+    "EC": {
+      "records": 1658,
+      "cuarentena": 1
+    },
+    "VE": {
+      "records": 1622,
+      "cuarentena": 0
+    },
+    "BS": {
+      "records": 254,
+      "cuarentena": 3
+    },
+    "BB": {
+      "records": 236,
+      "cuarentena": 0
+    },
+    "BM": {
+      "records": 68,
+      "cuarentena": 1
+    },
+    "KY": {
+      "records": 51,
+      "cuarentena": 0
+    },
+    "AG": {
+      "records": 87,
+      "cuarentena": 0
+    },
+    "AI": {
+      "records": 12,
+      "cuarentena": 0
+    },
+    "AO": {
+      "records": 1112,
+      "cuarentena": 0
+    },
+    "AQ": {
+      "records": 0,
+      "cuarentena": 0
+    },
+    "AW": {
+      "records": 84,
+      "cuarentena": 0
+    },
+    "AX": {
+      "records": 68,
+      "cuarentena": 4
+    },
+    "BL": {
+      "records": 0,
+      "cuarentena": 0
+    },
+    "BQ": {
+      "records": 0,
+      "cuarentena": 47
+    },
+    "BV": {
+      "records": 0,
+      "cuarentena": 0
+    },
+    "CC": {
+      "records": 5,
+      "cuarentena": 0
+    },
+    "CD": {
+      "records": 1516,
+      "cuarentena": 1
+    },
+    "CF": {
+      "records": 907,
+      "cuarentena": 0
+    },
+    "CG": {
+      "records": 770,
+      "cuarentena": 0
+    },
+    "CI": {
+      "records": 1341,
+      "cuarentena": 0
+    },
+    "CK": {
+      "records": 33,
+      "cuarentena": 0
+    },
+    "CM": {
+      "records": 1374,
+      "cuarentena": 0
+    },
+    "CV": {
+      "records": 277,
+      "cuarentena": 0
+    },
+    "CX": {
+      "records": 3,
+      "cuarentena": 0
+    },
+    "DJ": {
+      "records": 126,
+      "cuarentena": 0
+    },
+    "DM": {
+      "records": 57,
+      "cuarentena": 0
+    },
+    "DZ": {
+      "records": 1296,
+      "cuarentena": 0
+    },
+    "ZA": {
+      "records": 1912,
+      "cuarentena": 0
+    },
+    "EG": {
+      "records": 1243,
+      "cuarentena": 0
+    },
+    "MA": {
+      "records": 1458,
+      "cuarentena": 0
+    },
+    "TN": {
+      "records": 1301,
+      "cuarentena": 0
+    },
+    "NG": {
+      "records": 1315,
+      "cuarentena": 0
+    },
+    "KE": {
+      "records": 1669,
+      "cuarentena": 0
+    },
+    "GH": {
+      "records": 1362,
+      "cuarentena": 0
+    },
+    "SN": {
+      "records": 1362,
+      "cuarentena": 2
+    },
+    "ET": {
+      "records": 928,
+      "cuarentena": 1
+    },
+    "TZ": {
+      "records": 1459,
+      "cuarentena": 0
+    },
+    "UG": {
+      "records": 1563,
+      "cuarentena": 0
+    },
+    "MZ": {
+      "records": 985,
+      "cuarentena": 5
+    },
+    "MG": {
+      "records": 1353,
+      "cuarentena": 0
+    },
+    "ZM": {
+      "records": 1056,
+      "cuarentena": 0
+    },
+    "ZW": {
+      "records": 1118,
+      "cuarentena": 0
+    },
+    "BW": {
+      "records": 711,
+      "cuarentena": 0
+    },
+    "NA": {
+      "records": 1012,
+      "cuarentena": 0
+    },
+    "ML": {
+      "records": 1390,
+      "cuarentena": 0
+    },
+    "BF": {
+      "records": 1155,
+      "cuarentena": 0
+    },
+    "NE": {
+      "records": 998,
+      "cuarentena": 0
+    },
+    "TD": {
+      "records": 770,
+      "cuarentena": 0
+    },
+    "SD": {
+      "records": 1323,
+      "cuarentena": 0
+    },
+    "SS": {
+      "records": 837,
+      "cuarentena": 4
+    },
+    "SO": {
+      "records": 294,
+      "cuarentena": 110
+    },
+    "ER": {
+      "records": 107,
+      "cuarentena": 1
+    },
+    "MR": {
+      "records": 443,
+      "cuarentena": 0
+    },
+    "LY": {
+      "records": 1572,
+      "cuarentena": 0
+    },
+    "RW": {
+      "records": 1150,
+      "cuarentena": 0
+    },
+    "BI": {
+      "records": 817,
+      "cuarentena": 0
+    },
+    "BJ": {
+      "records": 1071,
+      "cuarentena": 0
+    },
+    "TG": {
+      "records": 1325,
+      "cuarentena": 0
+    },
+    "SL": {
+      "records": 928,
+      "cuarentena": 0
+    },
+    "LR": {
+      "records": 777,
+      "cuarentena": 1
+    },
+    "GN": {
+      "records": 1303,
+      "cuarentena": 4
+    },
+    "GM": {
+      "records": 381,
+      "cuarentena": 0
+    },
+    "GW": {
+      "records": 66,
+      "cuarentena": 6
+    },
+    "ST": {
+      "records": 64,
+      "cuarentena": 0
+    },
+    "GQ": {
+      "records": 53,
+      "cuarentena": 0
+    },
+    "GA": {
+      "records": 655,
+      "cuarentena": 0
+    },
+    "MW": {
+      "records": 781,
+      "cuarentena": 0
+    },
+    "LS": {
+      "records": 689,
+      "cuarentena": 0
+    },
+    "SZ": {
+      "records": 261,
+      "cuarentena": 0
+    },
+    "MU": {
+      "records": 561,
+      "cuarentena": 0
+    },
+    "SC": {
+      "records": 77,
+      "cuarentena": 0
+    },
+    "KM": {
+      "records": 130,
+      "cuarentena": 0
+    },
+    "PG": {
+      "records": 905,
+      "cuarentena": 15
+    },
+    "FJ": {
+      "records": 373,
+      "cuarentena": 2
+    },
+    "SB": {
+      "records": 64,
+      "cuarentena": 2
+    },
+    "VU": {
+      "records": 274,
+      "cuarentena": 20
+    },
+    "NC": {
+      "records": 508,
+      "cuarentena": 0
+    },
+    "PF": {
+      "records": 524,
+      "cuarentena": 22
+    },
+    "WS": {
+      "records": 221,
+      "cuarentena": 3
+    },
+    "TO": {
+      "records": 112,
+      "cuarentena": 9
+    },
+    "KI": {
+      "records": 75,
+      "cuarentena": 27
+    },
+    "FM": {
+      "records": 99,
+      "cuarentena": 17
+    },
+    "MH": {
+      "records": 19,
+      "cuarentena": 6
+    },
+    "PW": {
+      "records": 23,
+      "cuarentena": 0
+    },
+    "NR": {
+      "records": 6,
+      "cuarentena": 0
+    },
+    "TV": {
+      "records": 15,
+      "cuarentena": 3
+    },
+    "NU": {
+      "records": 3,
+      "cuarentena": 0
+    },
+    "AD": {
+      "records": 68,
+      "cuarentena": 0
+    },
+    "MC": {
+      "records": 33,
+      "cuarentena": 0
+    },
+    "LI": {
+      "records": 46,
+      "cuarentena": 0
+    },
+    "SM": {
+      "records": 18,
+      "cuarentena": 0
+    },
+    "VA": {
+      "records": 6,
+      "cuarentena": 0
+    },
+    "GI": {
+      "records": 31,
+      "cuarentena": 0
+    },
+    "FO": {
+      "records": 91,
+      "cuarentena": 1
+    },
+    "GG": {
+      "records": 95,
+      "cuarentena": 0
+    },
+    "JE": {
+      "records": 108,
+      "cuarentena": 0
+    },
+    "IM": {
+      "records": 142,
+      "cuarentena": 0
+    },
+    "XK": {
+      "records": 1158,
+      "cuarentena": 0
+    },
+    "AF": {
+      "records": 734,
+      "cuarentena": 0
+    },
+    "IR": {
+      "records": 1751,
+      "cuarentena": 0
+    },
+    "IQ": {
+      "records": 1809,
+      "cuarentena": 0
+    },
+    "SY": {
+      "records": 1377,
+      "cuarentena": 0
+    },
+    "YE": {
+      "records": 1307,
+      "cuarentena": 1
+    },
+    "PS": {
+      "records": 1668,
+      "cuarentena": 0
+    },
+    "TM": {
+      "records": 712,
+      "cuarentena": 0
+    },
+    "BT": {
+      "records": 713,
+      "cuarentena": 2
+    },
+    "MV": {
+      "records": 203,
+      "cuarentena": 66
+    },
+    "LC": {
+      "records": 256,
+      "cuarentena": 0
+    },
+    "VC": {
+      "records": 162,
+      "cuarentena": 3
+    },
+    "GD": {
+      "records": 82,
+      "cuarentena": 1
+    },
+    "MS": {
+      "records": 16,
+      "cuarentena": 0
+    },
+    "TC": {
+      "records": 25,
+      "cuarentena": 0
+    },
+    "VG": {
+      "records": 13,
+      "cuarentena": 0
+    },
+    "FK": {
+      "records": 5,
+      "cuarentena": 0
+    },
+    "GS": {
+      "records": 0,
+      "cuarentena": 0
+    },
+    "IO": {
+      "records": 2,
+      "cuarentena": 0
+    },
+    "PN": {
+      "records": 4,
+      "cuarentena": 0
+    },
+    "SH": {
+      "records": 10,
+      "cuarentena": 0
+    },
+    "SJ": {
+      "records": 8,
+      "cuarentena": 0
+    },
+    "TA": {
+      "records": 0,
+      "cuarentena": 0
+    },
+    "WF": {
+      "records": 14,
+      "cuarentena": 0
+    },
+    "YT": {
+      "records": 0,
+      "cuarentena": 396
+    },
+    "RE": {
+      "records": 1006,
+      "cuarentena": 0
+    },
+    "MQ": {
+      "records": 566,
+      "cuarentena": 0
+    },
+    "GP": {
+      "records": 703,
+      "cuarentena": 0
+    },
+    "PM": {
+      "records": 15,
+      "cuarentena": 0
+    },
+    "CW": {
+      "records": 186,
+      "cuarentena": 0
+    },
+    "SX": {
+      "records": 47,
+      "cuarentena": 0
+    },
+    "MF": {
+      "records": 39,
+      "cuarentena": 0
+    },
+    "AT": {
+      "records": 2345,
+      "cuarentena": 0
+    },
+    "IN": {
+      "records": 2285,
+      "cuarentena": 0
+    },
+    "PH": {
+      "records": 2276,
+      "cuarentena": 11
+    }
+  },
+  "per_category": {
+    "pharmacy": 36425,
+    "health": 46776,
+    "library": 14507,
+    "community_center": 21279,
+    "education": 59826,
+    "food": 954,
+    "clothing": 921,
+    "housing": 1515
+  },
+  "parts_written": [
+    "resources-79.json",
+    "resources-80.json",
+    "resources-81.json",
+    "resources-82.json",
+    "resources-83.json",
+    "resources-84.json",
+    "resources-85.json",
+    "resources-86.json",
+    "resources-87.json",
+    "resources-88.json",
+    "resources-89.json",
+    "resources-90.json",
+    "resources-91.json",
+    "resources-92.json",
+    "resources-93.json",
+    "resources-94.json",
+    "resources-95.json",
+    "resources-96.json",
+    "resources-97.json",
+    "resources-98.json",
+    "resources-99.json",
+    "resources-100.json",
+    "resources-101.json",
+    "resources-102.json",
+    "resources-103.json",
+    "resources-104.json",
+    "resources-105.json",
+    "resources-106.json",
+    "resources-107.json",
+    "resources-108.json",
+    "resources-109.json",
+    "resources-110.json",
+    "resources-111.json",
+    "resources-112.json",
+    "resources-113.json",
+    "resources-114.json",
+    "resources-115.json",
+    "resources-116.json",
+    "resources-117.json",
+    "resources-118.json",
+    "resources-119.json",
+    "resources-120.json",
+    "resources-121.json",
+    "resources-122.json",
+    "resources-123.json",
+    "resources-124.json",
+    "resources-125.json",
+    "resources-126.json",
+    "resources-127.json",
+    "resources-128.json",
+    "resources-129.json",
+    "resources-130.json",
+    "resources-131.json",
+    "resources-132.json",
+    "resources-133.json",
+    "resources-134.json",
+    "resources-135.json",
+    "resources-136.json",
+    "resources-137.json",
+    "resources-138.json",
+    "resources-139.json",
+    "resources-140.json",
+    "resources-141.json",
+    "resources-142.json",
+    "resources-143.json",
+    "resources-144.json",
+    "resources-145.json",
+    "resources-146.json",
+    "resources-147.json",
+    "resources-148.json",
+    "resources-149.json",
+    "resources-150.json",
+    "resources-151.json",
+    "resources-152.json",
+    "resources-153.json",
+    "resources-154.json",
+    "resources-155.json",
+    "resources-156.json",
+    "resources-157.json",
+    "resources-158.json",
+    "resources-159.json",
+    "resources-160.json",
+    "resources-161.json",
+    "resources-162.json",
+    "resources-163.json",
+    "resources-164.json",
+    "resources-165.json",
+    "resources-166.json",
+    "resources-167.json",
+    "resources-168.json",
+    "resources-169.json",
+    "resources-170.json",
+    "resources-171.json",
+    "resources-172.json",
+    "resources-173.json",
+    "resources-174.json",
+    "resources-175.json",
+    "resources-176.json",
+    "resources-177.json",
+    "resources-178.json",
+    "resources-179.json",
+    "resources-180.json",
+    "resources-181.json",
+    "resources-182.json"
+  ]
+}
