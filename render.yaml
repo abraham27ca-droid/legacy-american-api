@@ -5,6 +5,7 @@ services:
     plan: free
     buildCommand: ""
     startCommand: "python3 server.py"
+    healthCheckPath: /health
     envVars:
       - key: STRIPE_PAYMENT_LINK
         sync: false
